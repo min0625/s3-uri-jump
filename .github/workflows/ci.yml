@@ -9,8 +9,32 @@ permissions:
   contents: read
 
 jobs:
+  # Builds the ZIP that goes to the Chrome Web Store. Keep npm packages out of
+  # this job, so that a bad dependency cannot change what gets built here. The
+  # test jobs run npm packages and could still replace the uploaded ZIP, so
+  # DEVELOPMENT.md says to compare its SHA-256 with this job's log.
+  package:
+    name: Package
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      # The same command is in DEVELOPMENT.md.
+      - name: Build the ZIP
+        run: (cd extension && zip -r ../s3-uri-jump.zip .) && zip s3-uri-jump.zip LICENSE NOTICE
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          path: s3-uri-jump.zip
+          archive: false
+          if-no-files-found: error
+
   test:
-    name: Package and test (${{ matrix.os }})
+    name: Test (${{ matrix.os }})
+    needs: package
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
@@ -18,43 +42,46 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@v7.0.1
         with:
-          node-version: 24
-          cache: npm
+          persist-credentials: false
 
-      - run: npm ci
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: s3-uri-jump.zip
+          path: package
+          skip-decompress: true
 
-      - run: npx playwright install --with-deps --no-shell chromium
+      - name: Unpack the ZIP
+        shell: pwsh
+        run: Expand-Archive -Path package/s3-uri-jump.zip -DestinationPath build
 
-      # The packaging commands are the ones in DEVELOPMENT.md.
-      - name: Package (Linux)
-        if: runner.os == 'Linux'
-        run: |
-          (cd extension && zip -r ../s3-uri-jump.zip .) && zip s3-uri-jump.zip LICENSE NOTICE
-          unzip -q s3-uri-jump.zip -d build
+      - name: Check that the ZIP has LICENSE and NOTICE at its root
+        shell: bash
+        run: test -f build/LICENSE && test -f build/NOTICE
 
-      - name: Package (Windows)
+      # The same command is in DEVELOPMENT.md.
+      - name: Build the ZIP with Windows PowerShell
         if: runner.os == 'Windows'
         shell: powershell
         run: |
           Compress-Archive -Path extension\*, LICENSE, NOTICE -DestinationPath s3-uri-jump.zip -Force
-          Expand-Archive -Path s3-uri-jump.zip -DestinationPath build
+          Expand-Archive -Path s3-uri-jump.zip -DestinationPath build-powershell
 
-      - name: Check that the ZIP has manifest.json, LICENSE and NOTICE at its root
+      - name: Check that both ZIPs have the same content
+        if: runner.os == 'Windows'
         shell: bash
-        run: test -f build/manifest.json && test -f build/LICENSE && test -f build/NOTICE
+        run: diff -r --strip-trailing-cr build build-powershell
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      - run: npx playwright install --with-deps --no-shell chromium
 
       - run: npm test
         env:
           EXTENSION_DIR: build
-
-      - name: Upload the package
-        if: runner.os == 'Linux'
-        uses: actions/upload-artifact@v7
-        with:
-          path: s3-uri-jump.zip
-          archive: false
-          if-no-files-found: error

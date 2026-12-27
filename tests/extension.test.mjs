@@ -1,0 +1,86 @@
+// Checks the promises made in the README, privacy policy and store listing:
+// no code, no extra permissions, and redirects to the S3 console only.
+//
+// If a test here fails, do not just update the expected value. Check that the
+// documents are still true first.
+//
+// EXTENSION_DIR sets the folder to test. The default is "extension".
+
+import assert from "node:assert/strict";
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+import { test } from "node:test";
+
+const DIR = process.env.EXTENSION_DIR ?? "extension";
+const SITES = ["duckduckgo.com", "www.bing.com", "www.google.com"];
+
+const readJson = async (file) => JSON.parse(await readFile(path.join(DIR, file), "utf8"));
+const manifest = await readJson("manifest.json");
+const rules = await readJson("rules.json");
+
+test("contains only the manifest, rules and icons", async () => {
+  const entries = await readdir(DIR, { recursive: true, withFileTypes: true });
+  const files = entries
+    .filter((entry) => !entry.isDirectory())
+    .map((entry) => path.relative(DIR, path.join(entry.parentPath, entry.name)).replaceAll("\\", "/"))
+    .filter((file) => !["LICENSE", "NOTICE"].includes(file)) // Added to the ZIP
+    .filter((file) => !file.startsWith("_metadata/")); // Written by Chrome when loaded unpacked
+
+  assert.deepEqual(files.sort(), [
+    "icons/icon-128.png",
+    "icons/icon-16.png",
+    "icons/icon-32.png",
+    "icons/icon-48.png",
+    "manifest.json",
+    "rules.json",
+  ]);
+});
+
+test("the icons are PNG files", async () => {
+  for (const icon of Object.values(manifest.icons)) {
+    const header = (await readFile(path.join(DIR, icon))).subarray(0, 8);
+    assert.equal(header.toString("hex"), "89504e470d0a1a0a", icon);
+  }
+});
+
+test("the manifest declares nothing that can run code", () => {
+  assert.deepEqual(Object.keys(manifest).sort(), [
+    "action",
+    "declarative_net_request",
+    "description",
+    "host_permissions",
+    "icons",
+    "manifest_version",
+    "minimum_chrome_version",
+    "name",
+    "permissions",
+    "version",
+  ]);
+  assert.deepEqual(Object.keys(manifest.action), ["default_title"]);
+});
+
+test("the permissions have not grown", () => {
+  assert.deepEqual(manifest.permissions, ["declarativeNetRequestWithHostAccess"]);
+  assert.deepEqual([...manifest.host_permissions].sort(), SITES.map((site) => `https://${site}/*`));
+});
+
+test("the rules only redirect page loads on those sites to the S3 console", () => {
+  assert.deepEqual(manifest.declarative_net_request, {
+    rule_resources: [{ id: "s3", enabled: true, path: "rules.json" }],
+  });
+  assert.ok(rules.length > 0);
+  for (const { id, action, condition } of rules) {
+    assert.equal(action.type, "redirect", `rule ${id}`);
+    assert.deepEqual(Object.keys(action.redirect), ["regexSubstitution"], `rule ${id}`);
+    assert.match(action.redirect.regexSubstitution, /^https:\/\/console\.aws\.amazon\.com\/s3\//, `rule ${id}`);
+    assert.deepEqual(condition.resourceTypes, ["main_frame"], `rule ${id}`);
+    assert.deepEqual([...condition.requestDomains].sort(), SITES, `rule ${id}`);
+  }
+});
+
+for (const file of ["README.md", "README.zh-TW.md", "PRIVACY.md", "store/listing.md"]) {
+  test(`${file} names every site the extension can access`, async () => {
+    const text = await readFile(file, "utf8");
+    assert.deepEqual(SITES.filter((site) => !text.includes(site)), []);
+  });
+}

@@ -18,6 +18,12 @@ Conventions and decisions for anyone changing this repository, including AI codi
 - **No region in console URLs.** An S3 URI does not contain one. For a bucket in another Region, the console shows a brief error and then switches by itself. Looking up the Region first would need JavaScript and access to S3 hosts.
 - **No AWS trademarks in the product name.** Describe compatibility in plain text only, and keep the "not affiliated" notice.
 
+## Security
+
+- `tests/extension.test.mjs` guards the promises made to users: no code, no extra permissions, and redirects to the S3 console only. If it fails, check the README, privacy policy and store listing before changing the expected values.
+- The `Package` job in `.github/workflows/ci.yml` builds the published ZIP. Do not install npm packages in that job.
+- `.github/workflows/actions.lock` locks every GitHub Action to a commit. Do not edit it by hand. After changing a `uses:` line, run `gh actions-lock` and commit the result. Dependabot updates it together with the workflow.
+
 ## Changing `extension/rules.json`
 
 - Add a case to `tests/redirects.test.mjs` for every change, then run `npm test`.
