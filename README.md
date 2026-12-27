@@ -61,9 +61,9 @@ See the [privacy policy](PRIVACY.md) for details.
 
 **The console opens but shows an error.** The redirect worked. If the path is a folder, add `/` to the end and try again. Otherwise, check that you are signed in to the right AWS account, that you have permission to view the object, and that your organization does not require its VPN.
 
-## Contributing
+## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Testing and packaging steps are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## License
 
