@@ -1,0 +1,12 @@
+{
+  "name": "s3-uri-jump-tests",
+  "private": true,
+  "description": "Tests for the S3 URI Jump extension. Not part of the extension itself.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node --test tests/redirects.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
