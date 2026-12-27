@@ -29,7 +29,7 @@
         "www.bing.com",
         "duckduckgo.com"
       ],
-      "regexFilter": "^[^?]+\\?(?:.*&)?q=s3[an]?%3A%2F%2F([a-z0-9._-]+)%2F([^&#]+%2F)(?:[&#].*)?$",
+      "regexFilter": "^[^?]+\\?(?:.*&)?q=s3[an]?%3A%2F%2F([a-z0-9._-]+)%2F([^&#]*%2F)(?:[&#].*)?$",
       "resourceTypes": [
         "main_frame"
       ]

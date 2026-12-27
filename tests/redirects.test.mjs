@@ -24,6 +24,8 @@ const CASES = [
   // A trailing slash means a folder
   ["s3://my-bucket/logs/", "/buckets/my-bucket?prefix=logs%2F"],
   ["s3://my-bucket/v1.2/data/", "/buckets/my-bucket?prefix=v1.2%2Fdata%2F"],
+  ["s3://my-bucket//", "/buckets/my-bucket?prefix=%2F"],
+  ["s3://my-bucket/a//", "/buckets/my-bucket?prefix=a%2F%2F"],
 
   // Any other path is an object
   ["s3://my-bucket/data/report.csv", "/object/my-bucket?prefix=data%2Freport.csv"],
@@ -35,6 +37,7 @@ const CASES = [
   // Other schemes
   ["s3a://my-bucket/x.parquet", "/object/my-bucket?prefix=x.parquet"],
   ["s3n://my-bucket/x.parquet", "/object/my-bucket?prefix=x.parquet"],
+  ["S3://my-bucket/x.parquet", "/object/my-bucket?prefix=x.parquet"],
 
   // Characters that need encoding
   ["s3://my-bucket/a&b/c#d+e%f.txt", "/object/my-bucket?prefix=a%26b%2Fc%23d%2Be%25f.txt"],
@@ -132,6 +135,17 @@ for (const search of ["https://www.bing.com/search?form=QBLH&q=", "https://duckd
     assert.equal(await open(url), `${CONSOLE}/buckets/my-bucket?prefix=logs%2F`);
   });
 }
+
+test("redirects the longest object name that S3 allows", async () => {
+  const name = "報".repeat(341) + "a"; // 1,024 bytes in UTF-8
+  assert.equal(await open(GOOGLE + encode(`s3://my-bucket/${name}`)), `${CONSOLE}/object/my-bucket?prefix=${encode(name)}`);
+});
+
+// Google puts the text typed before picking a suggestion in "oq".
+test("ignores an S3 URI outside the search text", async () => {
+  const search = `${GOOGLE}cats&oq=${encode("s3://my-bucket/a.csv")}`;
+  assert.equal(await open(search), search);
+});
 
 for (const file of ["README.md", "README.zh-TW.md"]) {
   test(`every example in the ${file} table is tested`, async () => {
