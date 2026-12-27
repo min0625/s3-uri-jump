@@ -23,6 +23,15 @@ npm test
 
 For every pull request, GitHub Actions builds the ZIP, attaches it to the run, and tests it on Linux and Windows.
 
+## Change the GitHub Actions workflow
+
+After adding or changing a `uses:` line, update the lock file and commit it. Otherwise the workflow does not start.
+
+```sh
+gh extension install github/gh-actions-lock
+gh actions-lock
+```
+
 ## Publish to the Chrome Web Store
 
 1. Raise `version` in `extension/manifest.json`. Every upload needs a higher number than the last one.

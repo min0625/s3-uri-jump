@@ -22,7 +22,7 @@ Conventions and decisions for anyone changing this repository, including AI codi
 
 - `tests/extension.test.mjs` guards the promises made to users: no code, no extra permissions, and redirects to the S3 console only. If it fails, check the README, privacy policy and store listing before changing the expected values.
 - The `Package` job in `.github/workflows/ci.yml` builds the published ZIP. Do not install npm packages in that job.
-- Pin GitHub Actions to a full commit hash, with the version in a comment. Dependabot updates both.
+- `.github/workflows/actions.lock` locks every GitHub Action to a commit. Do not edit it by hand. After changing a `uses:` line, run `gh actions-lock` and commit the result. Dependabot updates it together with the workflow.
 
 ## Changing `extension/rules.json`
 
