@@ -27,6 +27,8 @@
 
 需要 Chrome 118 以上版本，且預設搜尋引擎為 Google、Bing 或 DuckDuckGo。
 
+工具列圖示點了不會有反應，所以不需要固定在工具列上。
+
 ## 運作原理
 
 Chrome 不認得 `s3://`，所以會把它當成搜尋字串。這個擴充功能使用 Chrome 的 [`declarativeNetRequest`](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest) API，在搜尋送出瀏覽器之前就改導向 S3 主控台。規則內容請見 [`extension/rules.json`](extension/rules.json)。

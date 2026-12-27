@@ -12,6 +12,7 @@ Conventions and decisions for anyone changing this repository, including AI codi
 
 - **No JavaScript in `extension/`.** The extension is a manifest, static rules and icons. The README, privacy policy and store listing all say so.
 - **Minimal permissions.** Use `declarativeNetRequestWithHostAccess`, not `declarativeNetRequest`, which adds a "Block content on any page" warning. A new search engine needs a new host permission, so update `PRIVACY.md` and `store/listing.md` too.
+- **`action` in the manifest only sets the toolbar icon.** Without it, Chrome shows the icon in gray on most sites, which looks as if the extension is off.
 - **Only a trailing `/` means a folder.** Every other path opens as an object. Do not guess from file extensions: `_SUCCESS` is a file and `v1.2` can be a folder.
 - **No region in console URLs.** An S3 URI does not contain one.
 - **No AWS trademarks in the product name.** Describe compatibility in plain text only, and keep the "not affiliated" notice.

@@ -27,6 +27,8 @@ A path that ends with `/` opens as a folder. Any other path opens as an object.
 
 Requires Chrome 118 or later, with Google, Bing or DuckDuckGo as the default search engine.
 
+The toolbar icon does nothing when clicked, so you do not need to pin it.
+
 ## How it works
 
 Chrome treats `s3://...` as a search because it does not know the scheme. The extension uses Chrome's [`declarativeNetRequest`](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest) API to redirect that search to the S3 console before the request leaves the browser. See [`extension/rules.json`](extension/rules.json) for the rules.
