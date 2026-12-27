@@ -20,6 +20,8 @@ Text to paste into the Developer Dashboard. The name and summary come from `exte
 >
 > The extension contains no JavaScript. It is a short list of redirect rules that Chrome applies on your device, and it collects no data.
 >
+> About the permission warning: Chrome will say the extension can "read and change your data" on www.google.com, www.bing.com and duckduckgo.com. Chrome requires this access to redirect a search. The extension uses it only for that and has no code that could read a page. It has no access to any other site, including Gmail and Google Drive.
+>
 > Requires Google, Bing or DuckDuckGo as the default search engine. You need your own AWS account and permission to view the bucket.
 >
 > Open source under the Apache License 2.0. Not affiliated with, endorsed by or sponsored by Amazon Web Services.

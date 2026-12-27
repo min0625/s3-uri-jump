@@ -18,7 +18,7 @@ When you search for text that starts with an `s3://`, `s3a://` or `s3n://` URI o
 
 ## Why it needs site access
 
-Chrome requires access to `www.google.com`, `www.bing.com` and `duckduckgo.com` before an extension can redirect searches on those sites. The extension uses this access only for the redirect. It does not read or change any page.
+Chrome requires access to `www.google.com`, `www.bing.com` and `duckduckgo.com` before an extension can redirect searches on those sites. The extension uses this access only for the redirect. It does not read or change any page. The access does not cover any other site, including Gmail (`mail.google.com`) and Google Drive (`drive.google.com`).
 
 ## Changes and contact
 

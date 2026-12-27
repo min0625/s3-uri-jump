@@ -33,7 +33,15 @@ Chrome treats `s3://...` as a search because it does not know the scheme. The ex
 
 ## Permissions
 
-Chrome will say the extension can read and change your data on `www.google.com`, `www.bing.com` and `duckduckgo.com`. It needs this access to redirect searches on those sites. It has no code that could read a page. See the [privacy policy](PRIVACY.md).
+When you install the extension, Chrome warns that it can:
+
+> Read and change your data on duckduckgo.com, www.bing.com, and www.google.com
+
+- **Why it is needed:** Chrome requires this access before an extension can redirect a search on those sites.
+- **How it is used:** only for the redirect. The extension has no code that could read or change a page. You can check this in the [`extension`](extension) folder.
+- **What it does not cover:** any other site, including Gmail (`mail.google.com`) and Google Drive (`drive.google.com`).
+
+See the [privacy policy](PRIVACY.md) for details.
 
 ## Limitations
 
