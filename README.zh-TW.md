@@ -37,7 +37,9 @@ Chrome 不認得 `s3://`，所以會把它當成搜尋字串。這個擴充功�
 
 安裝時，Chrome 會警告這個擴充功能可以：
 
-> 讀取及變更你在duckduckgo.com、www.bing.com和www.google.com的資料
+```text
+讀取及變更你在duckduckgo.com、www.bing.com和www.google.com的資料
+```
 
 - **為什麼需要：** Chrome 規定要有這項權限，擴充功能才能轉址這些網站的搜尋。
 - **用在哪裡：** 只用來轉址。擴充功能裡沒有任何能讀取或變更網頁的程式碼，可以到 [`extension`](extension) 資料夾查看。
