@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "priority": 3,
+    "condition": {
+      "requestDomains": [
+        "www.google.com",
+        "www.bing.com",
+        "duckduckgo.com"
+      ],
+      "regexFilter": "^[^?]+\\?(?:.*&)?q=s3[an]?%3A%2F%2F([a-z0-9._-]+)(?:%2F)?(?:[&#].*)?$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    },
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://console.aws.amazon.com/s3/buckets/\\1?tab=objects"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "priority": 2,
+    "condition": {
+      "requestDomains": [
+        "www.google.com",
+        "www.bing.com",
+        "duckduckgo.com"
+      ],
+      "regexFilter": "^[^?]+\\?(?:.*&)?q=s3[an]?%3A%2F%2F([a-z0-9._-]+)%2F([^&#]+%2F)(?:[&#].*)?$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    },
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://console.aws.amazon.com/s3/buckets/\\1?prefix=\\2"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "condition": {
+      "requestDomains": [
+        "www.google.com",
+        "www.bing.com",
+        "duckduckgo.com"
+      ],
+      "regexFilter": "^[^?]+\\?(?:.*&)?q=s3[an]?%3A%2F%2F([a-z0-9._-]+)%2F([^&#]+)(?:[&#].*)?$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    },
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://console.aws.amazon.com/s3/object/\\1?prefix=\\2"
+      }
+    }
+  }
+]

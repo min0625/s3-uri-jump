@@ -1,0 +1,53 @@
+# Chrome Web Store listing
+
+Text to paste into the Developer Dashboard. The name and summary come from `extension/manifest.json`.
+
+## Store listing
+
+**Category:** Developer Tools
+
+**Language:** English
+
+**Description:**
+
+> Got an s3:// URI from a log, a script or a teammate? Paste it into the address bar, press Enter, and land on the right place in the Amazon S3 console.
+>
+> • s3://my-bucket opens the bucket
+> • s3://my-bucket/logs/ opens the folder
+> • s3://my-bucket/data/report.csv opens the object's details page
+>
+> s3a:// and s3n:// URIs work too. There is no pop-up, no keyword to type and no region to set.
+>
+> The extension contains no JavaScript. It is a short list of redirect rules that Chrome applies on your device, and it collects no data.
+>
+> Requires Google, Bing or DuckDuckGo as the default search engine. You need your own AWS account and permission to view the bucket.
+>
+> Open source under the Apache License 2.0. Not affiliated with, endorsed by or sponsored by Amazon Web Services.
+
+**Images:**
+
+| File | Use |
+| --- | --- |
+| `extension/icons/icon-128.png` | Store icon |
+| `store/screenshot-1280x800.png` | Screenshot |
+| `store/promo-440x280.png` | Small promo tile |
+
+## Privacy practices
+
+**Single purpose:**
+
+> Open s3:// URIs entered in the address bar in the Amazon S3 console.
+
+**Justification for `declarativeNetRequestWithHostAccess`:**
+
+> Chrome turns an s3:// URI typed in the address bar into a search. This permission lets the extension redirect that search to the matching Amazon S3 console page with static rules. No other request is changed.
+
+**Justification for host permissions (`www.google.com`, `www.bing.com`, `duckduckgo.com`):**
+
+> Chrome requires host access to redirect a request. These are the supported default search engines. The rules match only searches that start with an s3://, s3a:// or s3n:// URI. The extension has no scripts and cannot read page content.
+
+**Remote code:** No, the extension does not use remote code.
+
+**Data usage:** Select no data types. The extension collects no user data.
+
+**Privacy policy URL:** `https://github.com/min0625/s3-uri-jump/blob/main/PRIVACY.md`
