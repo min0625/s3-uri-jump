@@ -10,7 +10,9 @@ permissions:
 
 jobs:
   # Builds the ZIP that goes to the Chrome Web Store. Keep npm packages out of
-  # this job, so that a bad dependency cannot change what gets published.
+  # this job, so that a bad dependency cannot change what gets built here. The
+  # test jobs run npm packages and could still replace the uploaded ZIP, so
+  # DEVELOPMENT.md says to compare its SHA-256 with this job's log.
   package:
     name: Package
     runs-on: ubuntu-latest
