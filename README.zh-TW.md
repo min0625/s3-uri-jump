@@ -66,6 +66,18 @@ Compress-Archive -Path extension\*, LICENSE, NOTICE -DestinationPath s3-uri-jump
 
 商店文案和圖片放在 [`store/`](store)。
 
+## 測試
+
+測試會在 Chromium 載入擴充功能，檢查每種搜尋會被轉到哪裡。需要 Node.js 22 以上版本，不需要 AWS 帳號。
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+每個 pull request 都會由 GitHub Actions 在 Linux 和 Windows 上打包並測試，每次執行結果都會附上 ZIP。
+
 ## 授權
 
 Copyright 2026 The s3-uri-jump Authors。採用 [Apache License 2.0](LICENSE) 授權。

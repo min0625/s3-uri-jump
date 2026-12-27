@@ -66,6 +66,18 @@ Compress-Archive -Path extension\*, LICENSE, NOTICE -DestinationPath s3-uri-jump
 
 Listing text and images are in [`store/`](store).
 
+## Tests
+
+The tests load the extension in Chromium and check where each search is redirected. They need Node.js 22 or later, but no AWS account.
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+GitHub Actions packages and tests the extension on Linux and Windows for every pull request, and attaches the ZIP to each run.
+
 ## License
 
 Copyright 2026 The s3-uri-jump Authors. Licensed under the [Apache License 2.0](LICENSE).

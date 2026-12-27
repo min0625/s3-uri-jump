@@ -7,3 +7,7 @@ extension/_metadata/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Test tools
+node_modules/
+build/
