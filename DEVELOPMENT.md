@@ -35,7 +35,7 @@ gh actions-lock
 ## Publish to the Chrome Web Store
 
 1. Raise `version` in `extension/manifest.json`. Every upload needs a higher number than the last one.
-2. Get `s3-uri-jump.zip` from the latest successful GitHub Actions run on `main`. Its content is known to match the repository. You can also build it from the repository root. `manifest.json` must be at the root of the ZIP.
+2. Get `s3-uri-jump.zip` from the latest successful GitHub Actions run on `main`. Check that its SHA-256 (`shasum -a 256 s3-uri-jump.zip`, or `Get-FileHash s3-uri-jump.zip` in PowerShell) matches the `SHA256 digest of uploaded artifact` line in the log of the `Package` job, because a later job in the same run could replace the ZIP. You can also build it from the repository root. `manifest.json` must be at the root of the ZIP.
 
    ```powershell
    # Windows PowerShell
