@@ -8,6 +8,7 @@ import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
+import { setTimeout } from "node:timers/promises";
 import { chromium } from "playwright";
 
 const CONSOLE = "https://console.aws.amazon.com/s3";
@@ -71,6 +72,7 @@ before(async () => {
     ],
   });
   page = await context.newPage();
+  await waitForRedirects();
 });
 
 after(async () => {
@@ -88,6 +90,21 @@ async function open(url) {
   await page.goto(url).catch(() => {}); // The network is blocked, so every load fails.
   page.off("request", record);
   return last;
+}
+
+// Right after the browser starts, the first search can go through before the
+// rules take effect. Wait for a redirect so that the tests do not start early.
+// If none happens, carry on: the tests then show which rules are broken.
+async function waitForRedirects() {
+  const start = Date.now();
+  let searches = 0;
+  let redirected = false;
+  while (!redirected && Date.now() - start < 10_000) {
+    if (searches > 0) await setTimeout(100);
+    searches += 1;
+    redirected = (await open(`${GOOGLE}${encode("s3://probe/file.txt")}`))?.startsWith(CONSOLE) ?? false;
+  }
+  console.log(`Redirects ${redirected ? "active" : "NOT active"} after ${searches} search(es), ${Date.now() - start} ms`);
 }
 
 test("Chrome loads the extension without warnings", async () => {
