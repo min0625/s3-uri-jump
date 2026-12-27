@@ -61,33 +61,9 @@ Chrome 不認得 `s3://`，所以會把它當成搜尋字串。這個擴充功�
 
 **主控台有開啟，但顯示錯誤。** 這表示轉址成功。如果路徑是資料夾，請在結尾加上 `/` 再試一次；如果不是，請確認登入的 AWS 帳號正確、你有權限檢視該檔案，以及公司是否規定要連上公司 VPN。
 
-## 打包上架到 Chrome 線上應用程式商店
+## 參與開發
 
-`manifest.json` 必須在 ZIP 的最外層。請在 repo 根目錄執行：
-
-```powershell
-# Windows PowerShell
-Compress-Archive -Path extension\*, LICENSE, NOTICE -DestinationPath s3-uri-jump.zip -Force
-```
-
-```sh
-# macOS 或 Linux
-(cd extension && zip -r ../s3-uri-jump.zip .) && zip s3-uri-jump.zip LICENSE NOTICE
-```
-
-商店文案和圖片放在 [`store/`](store)。
-
-## 測試
-
-測試會在 Chromium 載入擴充功能，檢查每種搜尋會被轉到哪裡。需要 Node.js 22 以上版本，不需要 AWS 帳號。
-
-```sh
-npm ci
-npx playwright install chromium
-npm test
-```
-
-每個 pull request 都會由 GitHub Actions 在 Linux 和 Windows 上打包並測試，每次執行結果都會附上 ZIP。
+請見 [CONTRIBUTING.md](CONTRIBUTING.md)（英文）。
 
 ## 授權
 

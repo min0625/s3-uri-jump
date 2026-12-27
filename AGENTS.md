@@ -1,11 +1,12 @@
 # Project guide
 
-Conventions and decisions for anyone changing this repository, including AI coding tools. See [README.md](README.md) for what the extension does and how to run the tests.
+Conventions and decisions for anyone changing this repository, including AI coding tools. See [README.md](README.md) for what the extension does and [CONTRIBUTING.md](CONTRIBUTING.md) for how to test and publish it.
 
 ## Workflow
 
 - Never commit directly to `main`. Open a pull request.
 - Write documentation, commit messages and pull requests in English.
+- Keep the READMEs for users only. Put development and publishing steps in `CONTRIBUTING.md`.
 - Update `README.md` and `README.zh-TW.md` together. The Chinese version uses Traditional Chinese as written in Taiwan.
 
 ## Design decisions

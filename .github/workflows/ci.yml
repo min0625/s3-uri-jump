@@ -29,7 +29,7 @@ jobs:
 
       - run: npx playwright install --with-deps --no-shell chromium
 
-      # The packaging commands are the ones in the README.
+      # The packaging commands are the ones in CONTRIBUTING.md.
       - name: Package (Linux)
         if: runner.os == 'Linux'
         run: |

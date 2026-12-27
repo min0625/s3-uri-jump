@@ -61,33 +61,9 @@ See the [privacy policy](PRIVACY.md) for details.
 
 **The console opens but shows an error.** The redirect worked. If the path is a folder, add `/` to the end and try again. Otherwise, check that you are signed in to the right AWS account, that you have permission to view the object, and that your organization does not require its VPN.
 
-## Package for the Chrome Web Store
+## Contributing
 
-`manifest.json` must be at the root of the ZIP. From the repository root:
-
-```powershell
-# Windows PowerShell
-Compress-Archive -Path extension\*, LICENSE, NOTICE -DestinationPath s3-uri-jump.zip -Force
-```
-
-```sh
-# macOS or Linux
-(cd extension && zip -r ../s3-uri-jump.zip .) && zip s3-uri-jump.zip LICENSE NOTICE
-```
-
-Listing text and images are in [`store/`](store).
-
-## Tests
-
-The tests load the extension in Chromium and check where each search is redirected. They need Node.js 22 or later, but no AWS account.
-
-```sh
-npm ci
-npx playwright install chromium
-npm test
-```
-
-GitHub Actions packages and tests the extension on Linux and Windows for every pull request, and attaches the ZIP to each run.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
