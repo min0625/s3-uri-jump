@@ -58,7 +58,7 @@ See the [privacy policy](PRIVACY.md) for details.
 
 ## Troubleshooting
 
-**Another app opens, or Chrome asks to open one.** Some file transfer apps, such as WinSCP and FileZilla Pro, can register themselves for `s3://` links. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> before pasting to force a search, or change the default app for `S3` links in your system settings.
+**Another app opens, or Chrome asks to open one.** Some file transfer apps, such as WinSCP and FileZilla Pro, can register themselves for `s3://` links. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>Option</kbd>+<kbd>F</kbd> on a Mac) before pasting to force a search, or change the default app for `S3` links in your system settings.
 
 **You land on a search results page.** Another extension that blocks or redirects searches may be taking priority. Turn it off and try again.
 
