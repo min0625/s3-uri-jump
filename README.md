@@ -52,6 +52,7 @@ See the [privacy policy](PRIVACY.md) for details.
 - **Folder URIs without a trailing `/`** open as objects, because the URI alone does not say which one it is. Add `/` to the end to open the folder.
 - **Buckets in another Region** may show a brief error in the console before it switches to the right Region by itself.
 - **URIs in quotes and access point ARNs** (`"s3://..."`, `s3://arn:...`) are not redirected. They become a normal search, so your search engine receives them.
+- **Incognito windows** are not covered by default, because Chrome turns extensions off there. An S3 URI becomes a normal search, so your search engine receives it. To change this, open the extension's details in `chrome://extensions` and turn on **Allow in Incognito**.
 - **Searches that start with an S3 path** followed by other words are redirected too, because object names can contain spaces.
 - **AWS China and AWS GovCloud (US)** consoles are not supported.
 
