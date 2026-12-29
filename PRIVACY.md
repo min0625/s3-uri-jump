@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective date: December 27, 2026
+Effective date: December 29, 2026
 
 S3 URI Jump does not collect, store, sell or share any data.
 
@@ -8,13 +8,13 @@ S3 URI Jump does not collect, store, sell or share any data.
 
 The extension is a fixed set of redirect rules that Chrome applies on your device. It contains no JavaScript, makes no network requests of its own, and has no server, analytics or tracking.
 
-When you search for text that starts with an `s3://`, `s3a://` or `s3n://` URI on Google, Bing or DuckDuckGo, Chrome redirects that search to the Amazon S3 console.
+When you search for an `s3://`, `s3a://` or `s3n://` URI on Google, Bing or DuckDuckGo, Chrome redirects that search to the Amazon S3 console.
 
 ## Where your S3 URIs go
 
 - **Redirected URIs** become part of an address on `console.aws.amazon.com`, so Amazon Web Services receives the bucket name and path. The [AWS Privacy Notice](https://aws.amazon.com/privacy/) applies there.
-- **URIs that are not redirected**, such as URIs in quotes or access point ARNs, are ordinary searches. Your search engine receives them, as it would without the extension.
-- **Your browser's own features**, such as search suggestions and history, are controlled by your browser settings, not by this extension.
+- **URIs that are not redirected**, such as URIs in quotes, access point ARNs or a bucket name followed by other words, are ordinary searches. Your search engine receives them, as it would without the extension.
+- **Your browser's own features**, such as search suggestions and history, are controlled by your browser settings, not by this extension. For example, if search suggestions are on and you press Ctrl+K before pasting a URI, Chrome sends it to your search engine for suggestions, even though the search itself is redirected.
 
 ## Why it needs site access
 

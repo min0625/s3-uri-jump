@@ -54,12 +54,12 @@ See the [privacy policy](PRIVACY.md) for details.
 - **Directory buckets**, whose names end with `--x-s3` (used by S3 Express One Zone), have not been tested and may not open correctly.
 - **URIs in quotes and access point ARNs** (`"s3://..."`, `s3://arn:...`) are not redirected. They become a normal search, so your search engine receives them.
 - **Incognito windows** are not covered by default, because Chrome turns extensions off there. An S3 URI becomes a normal search, so your search engine receives it. To change this, open the extension's details in `chrome://extensions` and turn on **Allow in Incognito**.
-- **Searches that start with an S3 path** followed by other words are redirected too, because object names can contain spaces.
+- **Other words after a path**, as in `s3://my-bucket/logs/ access denied`, are treated as part of the object name, because object names can contain spaces. Words right after a bucket name, as in `s3://my-bucket access denied`, make it a normal search, so your search engine receives it.
 - **AWS China and AWS GovCloud (US)** consoles are not supported.
 
 ## Troubleshooting
 
-**Another app opens, or Chrome asks to open one.** Some file transfer apps, such as WinSCP and FileZilla Pro, can register themselves for `s3://` links. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>Option</kbd>+<kbd>F</kbd> on a Mac) before pasting to force a search, or change the default app for `S3` links in your system settings.
+**Another app opens, or Chrome asks to open one.** Some file transfer apps, such as WinSCP and FileZilla Pro, can register themselves for `s3://` links. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>Option</kbd>+<kbd>F</kbd> on a Mac) before pasting to force a search, or change the default app for `S3` links in your system settings. If search suggestions are on in Chrome, forcing a search also sends the URI to your search engine as you paste it.
 
 **You land on a search results page.** Another extension that blocks or redirects searches may be taking priority. Turn it off and try again.
 

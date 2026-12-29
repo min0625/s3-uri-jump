@@ -47,11 +47,13 @@ const CASES = [
   // Characters that need encoding
   ["s3://my-bucket/a&b/c#d+e%f.txt", "/object/my-bucket?prefix=a%26b%2Fc%23d%2Be%25f.txt"],
   ["s3://my-bucket/my report.txt", "/object/my-bucket?prefix=my+report.txt"],
+  ["s3://my-bucket/logs/ access denied", "/object/my-bucket?prefix=logs%2F+access+denied"],
   ["s3://my-bucket/報表.xlsx", "/object/my-bucket?prefix=%E5%A0%B1%E8%A1%A8.xlsx"],
 
   // Ordinary searches
   ["aws s3 console", null],
   ["how to use s3://my-bucket", null],
+  ["s3://my-bucket access denied", null],
   ["s3://", null],
   ["gs://my-bucket/a.csv", null],
   ['"s3://my-bucket/a.csv"', null],
