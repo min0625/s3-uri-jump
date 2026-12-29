@@ -21,6 +21,11 @@ const CASES = [
   ["s3://my-bucket/", "/buckets/my-bucket?tab=objects"],
   ["s3://my.bucket-1", "/buckets/my.bucket-1?tab=objects"],
 
+  // Before March 2018, names in us-east-1 could have uppercase letters and underscores
+  ["s3://My_Bucket.1", "/buckets/My_Bucket.1?tab=objects"],
+  ["s3://My_Bucket.1/logs/", "/buckets/My_Bucket.1?prefix=logs%2F"],
+  ["s3://My_Bucket.1/a.csv", "/object/My_Bucket.1?prefix=a.csv"],
+
   // A trailing slash means a folder
   ["s3://my-bucket/logs/", "/buckets/my-bucket?prefix=logs%2F"],
   ["s3://my-bucket/v1.2/data/", "/buckets/my-bucket?prefix=v1.2%2Fdata%2F"],
@@ -42,11 +47,13 @@ const CASES = [
   // Characters that need encoding
   ["s3://my-bucket/a&b/c#d+e%f.txt", "/object/my-bucket?prefix=a%26b%2Fc%23d%2Be%25f.txt"],
   ["s3://my-bucket/my report.txt", "/object/my-bucket?prefix=my+report.txt"],
+  ["s3://my-bucket/logs/ access denied", "/object/my-bucket?prefix=logs%2F+access+denied"],
   ["s3://my-bucket/報表.xlsx", "/object/my-bucket?prefix=%E5%A0%B1%E8%A1%A8.xlsx"],
 
   // Ordinary searches
   ["aws s3 console", null],
   ["how to use s3://my-bucket", null],
+  ["s3://my-bucket access denied", null],
   ["s3://", null],
   ["gs://my-bucket/a.csv", null],
   ['"s3://my-bucket/a.csv"', null],
@@ -139,6 +146,17 @@ for (const search of ["https://www.bing.com/search?form=QBLH&q=", "https://duckd
 test("redirects the longest object name that S3 allows", async () => {
   const name = "報".repeat(341) + "a"; // 1,024 bytes in UTF-8
   assert.equal(await open(GOOGLE + encode(`s3://my-bucket/${name}`)), `${CONSOLE}/object/my-bucket?prefix=${encode(name)}`);
+});
+
+// Each rule has to match to the end of the URL, including any "#..." part.
+test("redirects a search address that ends with a fragment", async () => {
+  for (const [text, expected] of [
+    ["s3://my-bucket", "/buckets/my-bucket?tab=objects"],
+    ["s3://my-bucket/logs/", "/buckets/my-bucket?prefix=logs%2F"],
+    ["s3://my-bucket/a.csv", "/object/my-bucket?prefix=a.csv"],
+  ]) {
+    assert.equal(await open(`${GOOGLE}${encode(text)}#top`), CONSOLE + expected);
+  }
 });
 
 // Google puts the text typed before picking a suggestion in "oq".
