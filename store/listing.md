@@ -10,10 +10,10 @@ Text to paste into the Developer Dashboard. The name and summary come from `exte
 
 **Description:**
 
-> Got an s3:// URI from a log, a script or a teammate? Paste it into the address bar, press Enter, and land on the right place in the Amazon S3 console.
+> Got an s3:// URI from a log, a script or a teammate? Paste it into the address bar, press Enter, and land on the right place in the Amazon S3 console. No need to turn the S3 URI into an AWS console URL by hand.
 >
 > • s3://my-bucket opens the bucket
-> • s3://my-bucket/logs/ opens the folder
+> • s3://my-bucket/logs/ opens the folder (keep the / at the end)
 > • s3://my-bucket/data/report.csv opens the object's details page
 >
 > s3a:// and s3n:// URIs work too. There is no keyword to type and no region to set.
