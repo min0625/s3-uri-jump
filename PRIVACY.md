@@ -1,14 +1,16 @@
 # Privacy Policy
 
-Effective date: December 29, 2026
+Effective date: December 30, 2026
 
 S3 URI Jump does not collect, store, sell or share any data.
 
 ## What the extension does
 
-The extension is a fixed set of redirect rules that Chrome applies on your device. It contains no JavaScript, makes no network requests of its own, and has no server, analytics or tracking.
+The extension is a fixed set of redirect rules that Chrome applies on your device, plus a help pop-up that opens when you click the toolbar icon. It contains no JavaScript, makes no network requests of its own, and has no server, analytics or tracking.
 
 When you search for an `s3://`, `s3a://` or `s3n://` URI on Google, Bing or DuckDuckGo, Chrome redirects that search to the Amazon S3 console.
+
+The help pop-up shows fixed text and has nowhere to enter anything. Its only link opens this project's page on GitHub, and only when you click it.
 
 ## Where your S3 URIs go
 

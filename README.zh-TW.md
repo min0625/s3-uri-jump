@@ -6,7 +6,7 @@
 
 ![Chrome 網址列貼上 s3://my-bucket/data/report.csv 的畫面，下方表格列出 bucket、資料夾和檔案的路徑各會開啟 S3 主控台的哪個頁面](store/screenshot-1280x800.png)
 
-裡面沒有任何 JavaScript，只有一份 manifest、三條轉址規則和圖示。
+裡面沒有任何 JavaScript，只有一份 manifest、三條轉址規則、圖示和一個小小的說明視窗。
 
 ## 各種路徑會開啟什麼
 
@@ -29,7 +29,7 @@
 
 需要 Chrome 118 以上版本，且預設搜尋引擎為 Google、Bing 或 DuckDuckGo。
 
-工具列圖示點了不會有反應，所以不需要固定在工具列上。
+點工具列圖示只會顯示簡短的用法說明，所以不需要固定在工具列上。
 
 ## 運作原理
 

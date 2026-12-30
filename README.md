@@ -6,7 +6,7 @@ A tiny Chrome extension. Paste an `s3://` URI into the address bar, press Enter,
 
 ![Chrome with s3://my-bucket/data/report.csv pasted into the address bar. Below it, a table shows that a bucket, folder or object URI opens the matching page in the S3 console.](store/screenshot-1280x800.png)
 
-It contains no JavaScript: just a manifest, three redirect rules and icons.
+It contains no JavaScript: just a manifest, three redirect rules, icons and a small help pop-up.
 
 ## Where each URI goes
 
@@ -29,7 +29,7 @@ A path that ends with `/` opens as a folder. Any other path opens as an object.
 
 Requires Chrome 118 or later, with Google, Bing or DuckDuckGo as the default search engine.
 
-The toolbar icon does nothing when clicked, so you do not need to pin it.
+The toolbar icon only shows a short reminder of how to use the extension, so you do not need to pin it.
 
 ## How it works
 

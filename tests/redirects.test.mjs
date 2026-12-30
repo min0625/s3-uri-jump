@@ -1,4 +1,5 @@
-// Loads the extension in Chromium and checks where each search is redirected.
+// Loads the extension in Chromium and checks where each search is redirected,
+// and that the examples in the popup are correct.
 // All network access is blocked, so nothing is sent to a search engine or AWS.
 //
 // EXTENSION_DIR sets the folder to test. The default is "extension".
@@ -117,16 +118,44 @@ async function waitForRedirects() {
   console.log(`Redirects ${redirected ? "active" : "NOT active"} after ${searches} search(es), ${Date.now() - start} ms`);
 }
 
-test("Chrome loads the extension without warnings", async () => {
+async function getLoadedExtensions() {
   const extensionsPage = await context.newPage();
   await extensionsPage.goto("chrome://extensions");
   const loaded = await extensionsPage.evaluate(() => chrome.developerPrivate.getExtensionsInfo());
   await extensionsPage.close();
+  return loaded;
+}
+
+test("Chrome loads the extension without warnings", async () => {
+  const loaded = await getLoadedExtensions();
 
   assert.equal(loaded.length, 1);
   assert.equal(loaded[0].state, "ENABLED");
   assert.deepEqual(loaded[0].manifestErrors, []);
   assert.deepEqual(loaded[0].installWarnings ?? [], []);
+});
+
+test("the popup loads and its examples are correct", async () => {
+  const [{ id }] = await getLoadedExtensions();
+  const popup = await context.newPage();
+  await popup.goto(`chrome-extension://${id}/popup.html`);
+  const { width, iconWidth, examples } = await popup.evaluate(() => ({
+    width: getComputedStyle(document.body).width,
+    iconWidth: document.querySelector("img").naturalWidth,
+    examples: [...document.querySelectorAll("tbody tr")].map((row) => [...row.cells].map((cell) => cell.textContent)),
+  }));
+  await popup.close();
+
+  // The style sheet and the icon loaded.
+  assert.equal(width, "340px");
+  assert.equal(iconWidth, 48);
+
+  const pages = { Bucket: "/buckets/my-bucket?tab=", Folder: "/buckets/my-bucket?prefix=", Object: "/object/my-bucket?prefix=" };
+  assert.deepEqual(examples.map(([, page]) => page), Object.keys(pages));
+  for (const [uri, page] of examples) {
+    const opened = await open(GOOGLE + encode(uri));
+    assert.ok(opened.startsWith(CONSOLE + pages[page]), `${uri} opened ${opened}`);
+  }
 });
 
 for (const [text, expected] of CASES) {

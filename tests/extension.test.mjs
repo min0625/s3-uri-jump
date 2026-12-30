@@ -18,7 +18,7 @@ const readJson = async (file) => JSON.parse(await readFile(path.join(DIR, file),
 const manifest = await readJson("manifest.json");
 const rules = await readJson("rules.json");
 
-test("contains only the manifest, rules and icons", async () => {
+test("contains only the manifest, rules, icons and popup", async () => {
   const entries = await readdir(DIR, { recursive: true, withFileTypes: true });
   const files = entries
     .filter((entry) => !entry.isDirectory())
@@ -32,6 +32,8 @@ test("contains only the manifest, rules and icons", async () => {
     "icons/icon-32.png",
     "icons/icon-48.png",
     "manifest.json",
+    "popup.css",
+    "popup.html",
     "rules.json",
   ]);
 });
@@ -46,6 +48,7 @@ test("the icons are PNG files", async () => {
 test("the manifest declares nothing that can run code", () => {
   assert.deepEqual(Object.keys(manifest).sort(), [
     "action",
+    "content_security_policy",
     "declarative_net_request",
     "description",
     "host_permissions",
@@ -56,7 +59,25 @@ test("the manifest declares nothing that can run code", () => {
     "permissions",
     "version",
   ]);
-  assert.deepEqual(Object.keys(manifest.action), ["default_title"]);
+  assert.deepEqual(manifest.action, { default_title: "S3 URI Jump", default_popup: "popup.html" });
+  // Makes Chrome block every script in the popup.
+  assert.deepEqual(manifest.content_security_policy, {
+    extension_pages: "default-src 'none'; style-src 'self'; img-src 'self'",
+  });
+});
+
+test("the popup is static and links only to the README", async () => {
+  const html = await readFile(path.join(DIR, "popup.html"), "utf8");
+  const css = await readFile(path.join(DIR, "popup.css"), "utf8");
+
+  assert.doesNotMatch(html, /<(script|form|input|iframe)\b|\son\w+\s*=/i);
+  assert.doesNotMatch(css, /@import|url\(/i);
+  assert.deepEqual([...html.matchAll(/\b(?:href|src)="([^"]*)"/g)].map((match) => match[1]), [
+    "popup.css",
+    "icons/icon-48.png",
+    "https://github.com/min0625/s3-uri-jump#troubleshooting",
+  ]);
+  assert.match(await readFile("README.md", "utf8"), /^## Troubleshooting\r?$/m);
 });
 
 test("the permissions have not grown", () => {

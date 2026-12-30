@@ -1,0 +1,38 @@
+/* Do not use light-dark() for the colors. It needs Chrome 123, but the extension supports Chrome 118. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --text: #1e1b4b;
+  --muted: #5b5878;
+  --accent: #3730a3;
+  --line: #dcdaeb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f1f27;
+    --text: #e7e6f5;
+    --muted: #aeabc9;
+    --accent: #b4b8ff;
+    --line: #3b3a4c;
+  }
+}
+body {
+  box-sizing: border-box;
+  width: 340px;
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.5 system-ui, sans-serif;
+}
+header { display: flex; align-items: center; gap: 8px; }
+h1 { margin: 0; font-size: 15px; }
+p { margin: 10px 0; }
+code { color: var(--accent); font: 12px ui-monospace, Menlo, Consolas, monospace; }
+kbd { padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; font: inherit; font-size: 12px; }
+table { width: 100%; border-collapse: collapse; }
+th { color: var(--muted); font-size: 12px; font-weight: 600; text-align: left; }
+th, td { padding: 6px 0; border-bottom: 1px solid var(--line); }
+th:last-child, td:last-child { padding-left: 12px; }
+.note { color: var(--muted); font-size: 12px; }
+a { color: var(--accent); }
