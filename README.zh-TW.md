@@ -4,6 +4,8 @@
 
 一個很小的 Chrome 擴充功能。在網址列貼上 `s3://` 路徑、按 Enter，就會直接開啟 Amazon S3 主控台裡對應的 bucket、資料夾或檔案。
 
+![Chrome 網址列貼上 s3://my-bucket/data/report.csv 的畫面，下方表格列出 bucket、資料夾和檔案的路徑各會開啟 S3 主控台的哪個頁面](store/screenshot-1280x800.png)
+
 裡面沒有任何 JavaScript，只有一份 manifest、三條轉址規則和圖示。
 
 ## 各種路徑會開啟什麼
