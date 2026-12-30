@@ -12,7 +12,7 @@ How to test, package and publish the extension. [AGENTS.md](AGENTS.md) lists the
 
 There are two test files. They need Node.js 22 or later, but no AWS account.
 
-- `tests/redirects.test.mjs` loads the extension in Chromium and checks where each search is redirected.
+- `tests/redirects.test.mjs` loads the extension in Chromium and checks where each search is redirected. It also checks the examples in the popup.
 - `tests/extension.test.mjs` checks that the extension has no code, no extra permissions, and redirects only to the S3 console.
 
 ```sh

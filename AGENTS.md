@@ -11,9 +11,10 @@ Conventions and decisions for anyone changing this repository, including AI codi
 
 ## Design decisions
 
-- **No JavaScript in `extension/`.** The extension is a manifest, static rules and icons. The README, privacy policy and store listing all say so.
+- **No JavaScript in `extension/`.** The extension is a manifest, static rules, icons and a static help popup. The README, privacy policy and store listing all say so. `content_security_policy` in the manifest makes Chrome block every script in the popup, so do not loosen it.
 - **Minimal permissions.** Use `declarativeNetRequestWithHostAccess`, not `declarativeNetRequest`, which adds a "Block content on any page" warning. A new search engine needs a new host permission, so update `PRIVACY.md` and `store/listing.md` too.
-- **`action` in the manifest only sets the toolbar icon.** Without it, Chrome shows the icon in gray on most sites, which looks as if the extension is off.
+- **`action` in the manifest sets the toolbar icon and its popup.** Without it, Chrome shows the icon in gray on most sites, which looks as if the extension is off.
+- **The popup is help only, with no input box.** Pasting into the address bar takes fewer steps. Without JavaScript, a form cannot remove stray spaces, and it would send the URI to a search engine whenever the redirect is off.
 - **Only a trailing `/` means a folder.** Every other path opens as an object. Do not guess from file extensions: `_SUCCESS` is a file and `v1.2` can be a folder.
 - **No region in console URLs.** An S3 URI does not contain one. For a bucket in another Region, the console shows a brief error and then switches by itself. Looking up the Region first would need JavaScript and access to S3 hosts.
 - **No AWS trademarks in the product name.** Describe compatibility in plain text only, and keep the "not affiliated" notice.

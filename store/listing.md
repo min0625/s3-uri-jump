@@ -16,9 +16,9 @@ Text to paste into the Developer Dashboard. The name and summary come from `exte
 > • s3://my-bucket/logs/ opens the folder
 > • s3://my-bucket/data/report.csv opens the object's details page
 >
-> s3a:// and s3n:// URIs work too. There is no pop-up, no keyword to type and no region to set.
+> s3a:// and s3n:// URIs work too. There is no keyword to type and no region to set.
 >
-> The extension contains no JavaScript. It is a short list of redirect rules that Chrome applies on your device, and it collects no data.
+> The extension contains no JavaScript. It is a short list of redirect rules that Chrome applies on your device, plus a help pop-up on the toolbar icon, and it collects no data.
 >
 > About the permission warning: Chrome will say the extension can "read and change your data" on www.google.com, www.bing.com and duckduckgo.com. Chrome requires this access to redirect a search. The extension uses it only for that and has no code that could read a page. It has no access to any other site, including Gmail and Google Drive.
 >

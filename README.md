@@ -6,7 +6,7 @@ A tiny Chrome extension. Paste an `s3://` URI into the address bar, press Enter,
 
 ![Chrome with s3://my-bucket/data/report.csv pasted into the address bar. Below it, a table shows that a bucket, folder or object URI opens the matching page in the S3 console.](store/screenshot-1280x800.png)
 
-It contains no JavaScript: just a manifest, three redirect rules and icons.
+It contains no JavaScript: just a manifest, three redirect rules, icons and a small help pop-up.
 
 ## Where each URI goes
 
@@ -29,7 +29,7 @@ A path that ends with `/` opens as a folder. Any other path opens as an object.
 
 Requires Chrome 118 or later, with Google, Bing or DuckDuckGo as the default search engine.
 
-The toolbar icon does nothing when clicked, so you do not need to pin it.
+The toolbar icon only shows a short reminder of how to use the extension, so you do not need to pin it.
 
 ## How it works
 
@@ -63,7 +63,7 @@ See the [privacy policy](PRIVACY.md) for details.
 
 **Another app opens, or Chrome asks to open one.** Some file transfer apps, such as WinSCP and FileZilla Pro, can register themselves for `s3://` links. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>Option</kbd>+<kbd>F</kbd> on a Mac) before pasting to force a search, or change the default app for `S3` links in your system settings. If search suggestions are on in Chrome, forcing a search also sends the URI to your search engine as you paste it.
 
-**You land on a search results page.** Another extension that blocks or redirects searches may be taking priority. Turn it off and try again.
+**You land on a search results page.** Check that your default search engine is Google, Bing or DuckDuckGo, and that your URI is not one of the cases in [Limitations](#limitations). If both are fine, another extension that blocks or redirects searches may be taking priority. Turn it off and try again.
 
 **The console opens but shows an error.** The redirect worked. If the path is a folder, add `/` to the end and try again. Otherwise, check that you are signed in to the right AWS account, that you have permission to view the object, and that your organization does not require its VPN.
 

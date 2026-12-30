@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>S3 URI Jump</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon-48.png" alt="" width="24" height="24">
+      <h1>S3 URI Jump</h1>
+    </header>
+    <p>Paste an <code>s3://</code> URI into the address bar and press <kbd>Enter</kbd>.</p>
+    <table>
+      <thead>
+        <tr><th scope="col">You paste</th><th scope="col">Opens</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>s3://my-bucket</code></td><td>Bucket</td></tr>
+        <tr><td><code>s3://my-bucket/logs/</code></td><td>Folder</td></tr>
+        <tr><td><code>s3://my-bucket/data/report.csv</code></td><td>Object</td></tr>
+      </tbody>
+    </table>
+    <p class="note">For a folder, end the URI with <code>/</code>.</p>
+    <footer><a href="https://github.com/min0625/s3-uri-jump#troubleshooting" target="_blank">Not working? Get help</a></footer>
+  </body>
+</html>
