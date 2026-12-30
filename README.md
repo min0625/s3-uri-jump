@@ -4,6 +4,8 @@ English | [繁體中文](README.zh-TW.md)
 
 A tiny Chrome extension. Paste an `s3://` URI into the address bar, press Enter, and land on that bucket, folder or object in the Amazon S3 console.
 
+![Pasting s3://my-bucket/data/report.csv into the address bar and pressing Enter opens the details page of report.csv in the S3 console](docs/images/demo.svg)
+
 It contains no JavaScript: just a manifest, three redirect rules and icons.
 
 ## Where each URI goes
