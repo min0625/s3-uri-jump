@@ -54,8 +54,6 @@ Text to paste into the Developer Dashboard. The name and summary come from `exte
 
 > Chrome requires host access to redirect a request. These are the supported default search engines. The rules match only searches that start with an s3://, s3a:// or s3n:// URI. The extension has no scripts and cannot read page content.
 
-**Remote code:** No, the extension does not use remote code.
-
 **Data usage:** Select no data types. The extension collects no user data. Then select all three statements below the list. They say that user data is not sold, not used for anything unrelated to the single purpose, and not used for credit or lending decisions.
 
 **Privacy policy URL:** `https://github.com/min0625/s3-uri-jump/blob/main/PRIVACY.md`
