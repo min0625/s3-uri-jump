@@ -23,13 +23,15 @@ A path that ends with `/` opens as a folder. Any other path opens as an object.
 
 ## Install
 
-1. Download or clone this repository.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the `extension` folder.
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/ilabihodffolmhgkiecdmgghndacjbca)**
 
 Requires Chrome 118 or later, with Google, Bing or DuckDuckGo as the default search engine.
 
 The toolbar icon only shows a short reminder of how to use the extension, so you do not need to pin it.
+
+**If Chrome says "This extension is not trusted by Enhanced Safe Browsing":** you have Enhanced protection turned on, and this developer account is new. Google says that new developers [generally take a few months to become trusted](https://support.google.com/chrome_webstore/answer/2664769). To install anyway, click **Continue to install**. You can then [check the installed files yourself](#verify-it-yourself).
+
+To run it from source instead, see [DEVELOPMENT.md](DEVELOPMENT.md#try-your-changes).
 
 ## How it works
 
@@ -48,6 +50,16 @@ Read and change your data on duckduckgo.com, www.bing.com, and www.google.com
 - **What it does not cover:** any other site, including Gmail (`mail.google.com`) and Google Drive (`drive.google.com`).
 
 See the [privacy policy](PRIVACY.md) for details.
+
+## Verify it yourself
+
+You can compare the installed files with this repository:
+
+1. Open `chrome://version` and copy the **Profile Path**.
+2. In that folder, open `Extensions`, then `ilabihodffolmhgkiecdmgghndacjbca`, then the folder named after the version.
+3. Check that there is no `.js` file, and that `rules.json`, `popup.html` and `popup.css` match the ones in [`extension`](extension).
+
+`manifest.json` and the icons are not identical, because Chrome rewrites them during installation. The permissions in `manifest.json` should still be the same. If another file differs, the repository may have changes that are not in the store yet.
 
 ## Limitations
 

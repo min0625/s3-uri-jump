@@ -23,13 +23,15 @@
 
 ## 安裝
 
-1. 下載或 clone 這個 repo。
-2. 開啟 `chrome://extensions`，打開「開發人員模式」。
-3. 點「載入未封裝項目」，選擇 `extension` 資料夾。
+**[從 Chrome 線上應用程式商店安裝](https://chromewebstore.google.com/detail/ilabihodffolmhgkiecdmgghndacjbca)**
 
 需要 Chrome 118 以上版本，且預設搜尋引擎為 Google、Bing 或 DuckDuckGo。
 
 點工具列圖示只會顯示簡短的用法說明，所以不需要固定在工具列上。
+
+**如果 Chrome 顯示「安全瀏覽強化防護功能不信任這個擴充功能」：** 這是因為你開啟了強化防護，而這個開發人員帳號還很新。Google 說明，新的開發人員[通常需要幾個月才能獲得信任](https://support.google.com/chrome_webstore/answer/2664769?hl=zh-Hant)。如果仍要安裝，請點「繼續安裝」。安裝後可以[自行驗證檔案內容](#自行驗證)。
+
+如果想改用原始碼執行，請見 [DEVELOPMENT.md](DEVELOPMENT.md#try-your-changes)（英文）。
 
 ## 運作原理
 
@@ -48,6 +50,16 @@ Chrome 不認得 `s3://`，所以會把它當成搜尋字串。這個擴充功�
 - **不包含什麼：** 其他任何網站，包括 Gmail（`mail.google.com`）和 Google 雲端硬碟（`drive.google.com`）。
 
 詳見[隱私權政策](PRIVACY.md)（英文）。
+
+## 自行驗證
+
+你可以比對安裝後的檔案和這個 repo 的內容：
+
+1. 開啟 `chrome://version`，複製「設定檔路徑」。
+2. 在該資料夾裡依序開啟 `Extensions`、`ilabihodffolmhgkiecdmgghndacjbca`，再開啟以版本號命名的資料夾。
+3. 確認裡面沒有 `.js` 檔，而且 `rules.json`、`popup.html` 和 `popup.css` 與 [`extension`](extension) 資料夾裡的相同。
+
+`manifest.json` 和圖示不會完全相同，因為 Chrome 安裝時會改寫它們，但 `manifest.json` 裡的權限應該一樣。如果其他檔案不同，可能是 repo 有尚未上架的修改。
 
 ## 已知限制
 
