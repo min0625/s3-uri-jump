@@ -60,7 +60,7 @@ This tab is optional, but a reviewer without an AWS account could take the AWS s
 
 **Additional instructions** (up to 500 characters):
 
-> No AWS account is needed. When signed out of AWS, a working redirect ends on the AWS sign-in page (signin.aws.amazon.com).
+> No AWS account is needed. When signed out of AWS, a working redirect ends on the AWS sign-in page (an address ending in signin.aws.amazon.com).
 >
 > 1. Use Google, Bing or DuckDuckGo as the default search engine.
 > 2. Paste s3://my-bucket/logs/ into the address bar and press Enter. The AWS console opens, then its sign-in page.
