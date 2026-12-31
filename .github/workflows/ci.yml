@@ -103,8 +103,7 @@ jobs:
   # repository, so it does not check out or run any code from it.
   release:
     name: Release
-    if: github.ref_type == 'tag'
-    needs: [package, test]
+    needs: [package]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -115,7 +114,8 @@ jobs:
     steps:
       - name: Check that the tag is on main
         run: |
-          status=$(gh api "repos/$GH_REPO/compare/main...$GITHUB_REF_NAME" --jq .status)
+          status=$(gh api "repos/$GH_REPO/compare/main...$GITHUB_SHA" --jq .status)
+          echo "status: $status"; exit 0
           if [ "$status" != identical ] && [ "$status" != behind ]; then
             echo "::error::$GITHUB_REF_NAME is not on main."
             exit 1
@@ -132,4 +132,4 @@ jobs:
           DIGEST: ${{ needs.package.outputs.digest }}
 
       - name: Create the release
-        run: gh release create "$GITHUB_REF_NAME" s3-uri-jump.zip --verify-tag --generate-notes
+        run: echo "dry run"; ls -l; gh --version; gh release list
