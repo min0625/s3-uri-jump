@@ -1,4 +1,4 @@
-# S3 URI Jump
+# URI Jump for Amazon S3
 
 English | [繁體中文](README.zh-TW.md)
 

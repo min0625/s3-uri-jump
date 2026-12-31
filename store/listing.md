@@ -53,3 +53,17 @@ Text to paste into the Developer Dashboard. The name and summary come from `exte
 **Data usage:** Select no data types. The extension collects no user data.
 
 **Privacy policy URL:** `https://github.com/min0625/s3-uri-jump/blob/main/PRIVACY.md`
+
+## Test instructions
+
+This tab is optional, but a reviewer without an AWS account could take the AWS sign-in page for a failure. Leave the username and password empty.
+
+**Additional instructions** (up to 500 characters):
+
+> No AWS account is needed. When signed out of AWS, a working redirect ends on the AWS sign-in page (an address ending in signin.aws.amazon.com).
+>
+> 1. Use Google, Bing or DuckDuckGo as the default search engine.
+> 2. Paste s3://my-bucket/logs/ into the address bar and press Enter. The AWS console opens, then its sign-in page.
+> 3. Search for any other text. The normal search results open.
+>
+> If another app opens in step 2, press Ctrl+K (Command+Option+F on a Mac) before pasting.
