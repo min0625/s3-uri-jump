@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective date: December 30, 2026
+Effective date: December 31, 2026
 
 URI Jump for Amazon S3 does not collect, store, sell or share any data.
 
@@ -21,6 +21,10 @@ The help pop-up shows fixed text and has nowhere to enter anything. Its only lin
 ## Why it needs site access
 
 Chrome requires access to `www.google.com`, `www.bing.com` and `duckduckgo.com` before an extension can redirect searches on those sites. The extension uses this access only for the redirect. It does not read or change any page. The access does not cover any other site, including Gmail (`mail.google.com`) and Google Drive (`drive.google.com`).
+
+## Chrome Web Store User Data Policy
+
+The use of information received from Google APIs adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/policies), including the [Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use) requirements. The only information involved is the S3 URI that you search for. Chrome uses it only to open the matching page in the Amazon S3 console.
 
 ## Changes and contact
 
