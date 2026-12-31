@@ -2,7 +2,7 @@
 
 Effective date: December 30, 2026
 
-S3 URI Jump does not collect, store, sell or share any data.
+URI Jump for Amazon S3 does not collect, store, sell or share any data.
 
 ## What the extension does
 

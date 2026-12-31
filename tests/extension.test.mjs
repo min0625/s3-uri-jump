@@ -59,7 +59,7 @@ test("the manifest declares nothing that can run code", () => {
     "permissions",
     "version",
   ]);
-  assert.deepEqual(manifest.action, { default_title: "S3 URI Jump", default_popup: "popup.html" });
+  assert.deepEqual(manifest.action, { default_title: "URI Jump for Amazon S3", default_popup: "popup.html" });
   // Makes Chrome block every script in the popup.
   assert.deepEqual(manifest.content_security_policy, {
     extension_pages: "default-src 'none'; style-src 'self'; img-src 'self'",

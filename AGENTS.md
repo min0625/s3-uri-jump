@@ -17,7 +17,8 @@ Conventions and decisions for anyone changing this repository, including AI codi
 - **The popup is help only, with no input box.** Pasting into the address bar takes fewer steps. Without JavaScript, a form cannot remove stray spaces, and it would send the URI to a search engine whenever the redirect is off.
 - **Only a trailing `/` means a folder.** Every other path opens as an object. Do not guess from file extensions: `_SUCCESS` is a file and `v1.2` can be a folder.
 - **No region in console URLs.** An S3 URI does not contain one. For a bucket in another Region, the console shows a brief error and then switches by itself. Looking up the Region first would need JavaScript and access to S3 hosts.
-- **No AWS trademarks in the product name.** Describe compatibility in plain text only, and keep the "not affiliated" notice.
+- **The product name is "URI Jump for Amazon S3".** The [AWS trademark guidelines](https://aws.amazon.com/trademark-guidelines/) do not allow AWS trademarks in a product name, except after a phrase such as "for", as in "YourApp for Amazon S3". Do not shorten the name to "S3 URI Jump". Never use AWS logos or make "Amazon S3" larger than "URI Jump", and keep the "not affiliated" notice.
+- **The repository and the ZIP are still called `s3-uri-jump`.** Renaming them would break links and gain nothing.
 
 ## Security
 

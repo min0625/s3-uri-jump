@@ -1,7 +1,7 @@
 {
   "name": "s3-uri-jump-tests",
   "private": true,
-  "description": "Tests for the S3 URI Jump extension. Not part of the extension itself.",
+  "description": "Tests for the URI Jump for Amazon S3 extension. Not part of the extension itself.",
   "license": "Apache-2.0",
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\""
