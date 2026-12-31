@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ["v*"]
 
 permissions:
   contents: read
@@ -11,22 +12,34 @@ permissions:
 jobs:
   # Builds the ZIP that goes to the Chrome Web Store. Keep npm packages out of
   # this job, so that a bad dependency cannot change what gets built here. The
-  # test jobs run npm packages and could still replace the uploaded ZIP, so
-  # DEVELOPMENT.md says to compare its SHA-256 with this job's log.
+  # test jobs run npm packages and could still replace the uploaded ZIP, so the
+  # release job compares it with the digest from this job.
   package:
     name: Package
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      digest: ${{ steps.upload.outputs.artifact-digest }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+
+      - name: Check that the tag matches the version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(jq -r .version extension/manifest.json)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but the version in extension/manifest.json is $version."
+            exit 1
+          fi
 
       # The same command is in DEVELOPMENT.md.
       - name: Build the ZIP
         run: (cd extension && zip -r ../s3-uri-jump.zip .) && zip s3-uri-jump.zip LICENSE NOTICE
 
       - uses: actions/upload-artifact@v7.0.2
+        id: upload
         with:
           path: s3-uri-jump.zip
           archive: false
@@ -85,3 +98,38 @@ jobs:
       - run: npm test
         env:
           EXTENSION_DIR: build
+
+  # Runs only for version tags. This is the only job that can write to the
+  # repository, so it does not check out or run any code from it.
+  release:
+    name: Release
+    if: github.ref_type == 'tag'
+    needs: [package, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check that the tag is on main
+        run: |
+          status=$(gh api "repos/$GH_REPO/compare/main...$GITHUB_REF_NAME" --jq .status)
+          if [ "$status" != identical ] && [ "$status" != behind ]; then
+            echo "::error::$GITHUB_REF_NAME is not on main."
+            exit 1
+          fi
+
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: s3-uri-jump.zip
+          skip-decompress: true
+
+      - name: Check that the ZIP is the one from the Package job
+        run: echo "$DIGEST  s3-uri-jump.zip" | sha256sum --check --strict
+        env:
+          DIGEST: ${{ needs.package.outputs.digest }}
+
+      - name: Create the release
+        run: gh release create "$GITHUB_REF_NAME" s3-uri-jump.zip --verify-tag --generate-notes

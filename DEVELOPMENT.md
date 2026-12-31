@@ -34,17 +34,31 @@ gh actions-lock
 
 ## Publish to the Chrome Web Store
 
-1. Raise `version` in `extension/manifest.json`. Every upload needs a higher number than the last one.
-2. Get `s3-uri-jump.zip` from the latest successful GitHub Actions run on `main`. Check that its SHA-256 (`shasum -a 256 s3-uri-jump.zip`, or `Get-FileHash s3-uri-jump.zip` in PowerShell) matches the `SHA256 digest of uploaded artifact` line in the log of the `Package` job, because a later job in the same run could replace the ZIP. You can also build it from the repository root. `manifest.json` must be at the root of the ZIP.
-
-   ```powershell
-   # Windows PowerShell
-   Compress-Archive -Path extension\*, LICENSE, NOTICE -DestinationPath s3-uri-jump.zip -Force
-   ```
+1. Raise `version` in `extension/manifest.json` and merge it into `main`. Every upload needs a higher number than the last one.
+2. Tag that commit with `v` and the same number, then push the tag. Tags in this repository cannot be moved or deleted, so check the number first.
 
    ```sh
-   # macOS or Linux
-   (cd extension && zip -r ../s3-uri-jump.zip .) && zip s3-uri-jump.zip LICENSE NOTICE
+   git switch main
+   git pull
+   git tag v1.1.0
+   git push origin v1.1.0
    ```
 
-3. Upload the ZIP in the Developer Dashboard. The listing text and images are in [`store/`](store).
+   GitHub Actions runs the tests and creates a GitHub release with `s3-uri-jump.zip`. Do not create the release on the GitHub website, or this step fails.
+3. Download the ZIP from the release and upload it in the Developer Dashboard without changing it. This keeps the store version the same as the tag. The listing text and images are in [`store/`](store).
+
+If the store rejects a version, fix it and publish the next number.
+
+### Build the ZIP by hand
+
+You only need this to try the ZIP before a release. Run it from the repository root. `manifest.json` must be at the root of the ZIP.
+
+```powershell
+# Windows PowerShell
+Compress-Archive -Path extension\*, LICENSE, NOTICE -DestinationPath s3-uri-jump.zip -Force
+```
+
+```sh
+# macOS or Linux
+(cd extension && zip -r ../s3-uri-jump.zip .) && zip s3-uri-jump.zip LICENSE NOTICE
+```
