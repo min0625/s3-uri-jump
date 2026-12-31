@@ -23,13 +23,13 @@ A path that ends with `/` opens as a folder. Any other path opens as an object.
 
 ## Install
 
-1. Download or clone this repository.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the `extension` folder.
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/ilabihodffolmhgkiecdmgghndacjbca)**
 
 Requires Chrome 118 or later, with Google, Bing or DuckDuckGo as the default search engine.
 
 The toolbar icon only shows a short reminder of how to use the extension, so you do not need to pin it.
+
+To run it from source instead, see [DEVELOPMENT.md](DEVELOPMENT.md#try-your-changes).
 
 ## How it works
 
@@ -60,6 +60,8 @@ See the [privacy policy](PRIVACY.md) for details.
 - **AWS China and AWS GovCloud (US)** consoles are not supported.
 
 ## Troubleshooting
+
+**Chrome says "This extension is not trusted by Enhanced Safe Browsing" when you install it.** With Enhanced protection on, Chrome shows this for extensions from new developers. It [generally takes a few months](https://support.google.com/chrome_webstore/answer/2664769) for a new developer to become trusted. To go on, click **Continue to install**.
 
 **Another app opens, or Chrome asks to open one.** Some file transfer apps, such as WinSCP and FileZilla Pro, can register themselves for `s3://` links. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>Option</kbd>+<kbd>F</kbd> on a Mac) before pasting to force a search, or change the default app for `S3` links in your system settings. If search suggestions are on in Chrome, forcing a search also sends the URI to your search engine as you paste it.
 

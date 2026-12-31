@@ -23,13 +23,13 @@
 
 ## 安裝
 
-1. 下載或 clone 這個 repo。
-2. 開啟 `chrome://extensions`，打開「開發人員模式」。
-3. 點「載入未封裝項目」，選擇 `extension` 資料夾。
+**[從 Chrome 線上應用程式商店安裝](https://chromewebstore.google.com/detail/ilabihodffolmhgkiecdmgghndacjbca)**
 
 需要 Chrome 118 以上版本，且預設搜尋引擎為 Google、Bing 或 DuckDuckGo。
 
 點工具列圖示只會顯示簡短的用法說明，所以不需要固定在工具列上。
+
+如果想改用原始碼執行，請見 [DEVELOPMENT.md](DEVELOPMENT.md#try-your-changes)（英文）。
 
 ## 運作原理
 
@@ -60,6 +60,8 @@ Chrome 不認得 `s3://`，所以會把它當成搜尋字串。這個擴充功�
 - 不支援 **AWS 中國區和 AWS GovCloud (US)** 的主控台。
 
 ## 疑難排解
+
+**安裝時顯示「安全瀏覽強化防護功能不信任這個擴充功能」。** 開啟強化防護時，Chrome 會對新開發人員的擴充功能顯示這則訊息。新開發人員[通常需要幾個月](https://support.google.com/chrome_webstore/answer/2664769?hl=zh-Hant)才能獲得信任。如果要繼續，請點「繼續安裝」。
 
 **跳出其他軟體，或 Chrome 詢問是否要開啟其他軟體。** WinSCP、FileZilla Pro 等檔案傳輸軟體可能會登記成 `s3://` 連結的開啟程式。請先按 <kbd>Ctrl</kbd>+<kbd>K</kbd>（Mac 為 <kbd>⌘</kbd>+<kbd>Option</kbd>+<kbd>F</kbd>）再貼上，強制使用搜尋；或到系統設定更改 `S3` 連結的預設應用程式。如果 Chrome 有開啟搜尋建議，強制使用搜尋時，貼上的路徑也會送到搜尋引擎。
 
