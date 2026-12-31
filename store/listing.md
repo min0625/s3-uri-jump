@@ -10,21 +10,23 @@ Text to paste into the Developer Dashboard. The name and summary come from `exte
 
 **Description:**
 
-> Got an s3:// URI from a log, a script or a teammate? Paste it into the address bar, press Enter, and land on the right place in the Amazon S3 console. No need to turn the S3 URI into an AWS console URL by hand.
+> Got an s3:// URI from a log, a script or a teammate? Paste it, press Enter, and land on the right page in the Amazon S3 console.
 >
 > • s3://my-bucket opens the bucket
 > • s3://my-bucket/logs/ opens the folder (keep the / at the end)
 > • s3://my-bucket/data/report.csv opens the object's details page
 >
+> About the permission warning: Chrome will say the extension can "read and change your data" on www.google.com, www.bing.com and duckduckgo.com. Chrome requires this access to redirect a search, and the extension uses it only for that. It contains no JavaScript, so it has no code that could read a page. It has no access to any other site, including Gmail and Google Drive.
+>
 > s3a:// and s3n:// URIs work too. There is no keyword to type and no region to set.
 >
-> The extension contains no JavaScript. It is a short list of redirect rules that Chrome applies on your device, plus a help pop-up on the toolbar icon, and it collects no data.
->
-> About the permission warning: Chrome will say the extension can "read and change your data" on www.google.com, www.bing.com and duckduckgo.com. Chrome requires this access to redirect a search. The extension uses it only for that and has no code that could read a page. It has no access to any other site, including Gmail and Google Drive.
+> The extension is a short list of redirect rules that Chrome applies on your device, plus a help pop-up on the toolbar icon. It collects no data.
 >
 > Requires Google, Bing or DuckDuckGo as the default search engine. You need your own AWS account and permission to view the bucket.
 >
-> Open source under the Apache License 2.0. Not affiliated with, endorsed by or sponsored by Amazon Web Services.
+> Open source under the Apache License 2.0: https://github.com/min0625/s3-uri-jump
+>
+> Not affiliated with, endorsed by or sponsored by Amazon Web Services.
 
 **Images:**
 
