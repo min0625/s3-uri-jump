@@ -29,8 +29,6 @@
 
 點工具列圖示只會顯示簡短的用法說明，所以不需要固定在工具列上。
 
-**如果 Chrome 顯示「安全瀏覽強化防護功能不信任這個擴充功能」：** 這是因為你開啟了強化防護，而這個開發人員帳號還很新。Google 說明，新的開發人員[通常需要幾個月才能獲得信任](https://support.google.com/chrome_webstore/answer/2664769?hl=zh-Hant)。如果仍要安裝，請點「繼續安裝」。安裝後可以[自行驗證檔案內容](#自行驗證)。
-
 如果想改用原始碼執行，請見 [DEVELOPMENT.md](DEVELOPMENT.md#try-your-changes)（英文）。
 
 ## 運作原理
@@ -51,16 +49,6 @@ Chrome 不認得 `s3://`，所以會把它當成搜尋字串。這個擴充功�
 
 詳見[隱私權政策](PRIVACY.md)（英文）。
 
-## 自行驗證
-
-你可以比對安裝後的檔案和這個 repo 的內容：
-
-1. 開啟 `chrome://version`，複製「設定檔路徑」。
-2. 在該資料夾裡依序開啟 `Extensions`、`ilabihodffolmhgkiecdmgghndacjbca`，再開啟以版本號命名的資料夾。
-3. 確認裡面沒有 `.js` 檔，而且 `rules.json`、`popup.html` 和 `popup.css` 與 [`extension`](extension) 資料夾裡的相同。
-
-`manifest.json` 和圖示不會完全相同，因為 Chrome 安裝時會改寫它們，但 `manifest.json` 裡的權限應該一樣。如果其他檔案不同，可能是 repo 有尚未上架的修改。
-
 ## 已知限制
 
 - **結尾沒有 `/` 的資料夾路徑**會被當成檔案開啟，因為單看路徑分不出是哪一種。在結尾加上 `/` 就會開啟資料夾。
@@ -72,6 +60,8 @@ Chrome 不認得 `s3://`，所以會把它當成搜尋字串。這個擴充功�
 - 不支援 **AWS 中國區和 AWS GovCloud (US)** 的主控台。
 
 ## 疑難排解
+
+**安裝時顯示「安全瀏覽強化防護功能不信任這個擴充功能」。** 開啟強化防護時，Chrome 會對新開發人員的擴充功能顯示這則訊息。新開發人員[通常需要幾個月](https://support.google.com/chrome_webstore/answer/2664769?hl=zh-Hant)才能獲得信任。如果要繼續，請點「繼續安裝」。
 
 **跳出其他軟體，或 Chrome 詢問是否要開啟其他軟體。** WinSCP、FileZilla Pro 等檔案傳輸軟體可能會登記成 `s3://` 連結的開啟程式。請先按 <kbd>Ctrl</kbd>+<kbd>K</kbd>（Mac 為 <kbd>⌘</kbd>+<kbd>Option</kbd>+<kbd>F</kbd>）再貼上，強制使用搜尋；或到系統設定更改 `S3` 連結的預設應用程式。如果 Chrome 有開啟搜尋建議，強制使用搜尋時，貼上的路徑也會送到搜尋引擎。
 

@@ -29,8 +29,6 @@ Requires Chrome 118 or later, with Google, Bing or DuckDuckGo as the default sea
 
 The toolbar icon only shows a short reminder of how to use the extension, so you do not need to pin it.
 
-**If Chrome says "This extension is not trusted by Enhanced Safe Browsing":** you have Enhanced protection turned on, and this developer account is new. Google says that new developers [generally take a few months to become trusted](https://support.google.com/chrome_webstore/answer/2664769). To install anyway, click **Continue to install**. You can then [check the installed files yourself](#verify-it-yourself).
-
 To run it from source instead, see [DEVELOPMENT.md](DEVELOPMENT.md#try-your-changes).
 
 ## How it works
@@ -51,16 +49,6 @@ Read and change your data on duckduckgo.com, www.bing.com, and www.google.com
 
 See the [privacy policy](PRIVACY.md) for details.
 
-## Verify it yourself
-
-You can compare the installed files with this repository:
-
-1. Open `chrome://version` and copy the **Profile Path**.
-2. In that folder, open `Extensions`, then `ilabihodffolmhgkiecdmgghndacjbca`, then the folder named after the version.
-3. Check that there is no `.js` file, and that `rules.json`, `popup.html` and `popup.css` match the ones in [`extension`](extension).
-
-`manifest.json` and the icons are not identical, because Chrome rewrites them during installation. The permissions in `manifest.json` should still be the same. If another file differs, the repository may have changes that are not in the store yet.
-
 ## Limitations
 
 - **Folder URIs without a trailing `/`** open as objects, because the URI alone does not say which one it is. Add `/` to the end to open the folder.
@@ -72,6 +60,8 @@ You can compare the installed files with this repository:
 - **AWS China and AWS GovCloud (US)** consoles are not supported.
 
 ## Troubleshooting
+
+**Chrome says "This extension is not trusted by Enhanced Safe Browsing" when you install it.** With Enhanced protection on, Chrome shows this for extensions from new developers. It [generally takes a few months](https://support.google.com/chrome_webstore/answer/2664769) for a new developer to become trusted. To go on, click **Continue to install**.
 
 **Another app opens, or Chrome asks to open one.** Some file transfer apps, such as WinSCP and FileZilla Pro, can register themselves for `s3://` links. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>Option</kbd>+<kbd>F</kbd> on a Mac) before pasting to force a search, or change the default app for `S3` links in your system settings. If search suggestions are on in Chrome, forcing a search also sends the URI to your search engine as you paste it.
 
