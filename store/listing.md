@@ -44,7 +44,7 @@ Text to paste into the Developer Dashboard. The name and summary come from `exte
 
 **Single purpose:**
 
-> Open s3:// URIs entered in the address bar in the Amazon S3 console.
+> Open S3 URIs in the Amazon S3 console. When a user enters an s3://, s3a:// or s3n:// URI in the address bar, the extension converts it into the matching console address and opens that page instead of search results. It does not change any other search or the default search engine.
 
 **Justification for `declarativeNetRequestWithHostAccess`:**
 
