@@ -34,6 +34,12 @@ Text to paste into the Developer Dashboard. The name and summary come from `exte
 | `store/screenshot-1280x800.png` | Screenshot |
 | `store/promo-440x280.png` | Small promo tile |
 
+**Homepage URL:** `https://github.com/min0625/s3-uri-jump`
+
+**Support URL:** `https://github.com/min0625/s3-uri-jump/issues`
+
+**Mature content:** Off
+
 ## Privacy practices
 
 **Single purpose:**
@@ -50,9 +56,17 @@ Text to paste into the Developer Dashboard. The name and summary come from `exte
 
 **Remote code:** No, the extension does not use remote code.
 
-**Data usage:** Select no data types. The extension collects no user data.
+**Data usage:** Select no data types. The extension collects no user data. Then select all three statements below the list. They say that user data is not sold, not used for anything unrelated to the single purpose, and not used for credit or lending decisions.
 
 **Privacy policy URL:** `https://github.com/min0625/s3-uri-jump/blob/main/PRIVACY.md`
+
+## Distribution
+
+**Payments:** Free
+
+**Visibility:** Public
+
+**Distribution:** All regions
 
 ## Test instructions
 
