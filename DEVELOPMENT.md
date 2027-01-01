@@ -44,7 +44,7 @@ gh actions-lock
    git push origin v1.1.0
    ```
 
-   GitHub Actions runs the tests and creates a GitHub release with `s3-uri-jump.zip`. Do not create the release on the GitHub website, or this step fails.
+   GitHub Actions runs the tests, signs a record of where the ZIP was built, and creates a GitHub release with `s3-uri-jump.zip`. Do not create the release on the GitHub website, or this step fails.
 3. Download the ZIP from the release and upload it in the Developer Dashboard without changing it. This keeps the store version the same as the tag. The listing text and images are in [`store/`](store).
 
 If the store rejects a version, fix it and publish the next number.

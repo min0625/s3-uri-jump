@@ -109,6 +109,9 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
+      # Both are for the build provenance.
+      id-token: write
+      attestations: write
     env:
       GH_REPO: ${{ github.repository }}
       GH_TOKEN: ${{ github.token }}
@@ -130,6 +133,13 @@ jobs:
         run: echo "$DIGEST  s3-uri-jump.zip" | sha256sum --check --strict
         env:
           DIGEST: ${{ needs.package.outputs.digest }}
+
+      # A signed record of the commit and workflow run that the ZIP came from.
+      # README.md explains how to check it.
+      - name: Attest the build provenance
+        uses: actions/attest@v4.2.2
+        with:
+          subject-path: s3-uri-jump.zip
 
       - name: Create the release
         run: gh release create "$GITHUB_REF_NAME" s3-uri-jump.zip --verify-tag --generate-notes

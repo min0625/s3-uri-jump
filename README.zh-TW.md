@@ -49,6 +49,27 @@ Chrome 不認得 `s3://`，所以會把它當成搜尋字串。這個擴充功�
 
 詳見[隱私權政策](PRIVACY.md)（英文）。
 
+## 驗證擴充功能
+
+Chrome 不會顯示擴充功能是從哪份原始碼打包的，但你可以自己檢查。需要先安裝 [GitHub CLI](https://cli.github.com/)，並登入任一 GitHub 帳號。請把指令中的 `vX.Y.Z` 換成版本號，例如 `v1.0.0`。
+
+1. 在 `chrome://extensions` 查看擴充功能的版本，再到 [Releases](https://github.com/min0625/s3-uri-jump/releases) 下載該版本的 `s3-uri-jump.zip`。
+2. 確認這份 ZIP 就是該 release 發布的檔案：
+
+   ```sh
+   gh release verify-asset vX.Y.Z s3-uri-jump.zip --repo min0625/s3-uri-jump
+   ```
+
+3. 確認這份 ZIP 是 GitHub Actions 用本專案該版本的原始碼打包的。1.0.0 版發布時還沒有這項紀錄，請略過這一步。
+
+   ```sh
+   gh attestation verify s3-uri-jump.zip --repo min0625/s3-uri-jump --signer-workflow min0625/s3-uri-jump/.github/workflows/ci.yml --source-ref refs/tags/vX.Y.Z
+   ```
+
+4. 解壓縮 ZIP，和 Chrome 安裝的檔案比對。開啟 `chrome://version`，前往「設定檔路徑」所列的資料夾，再依序打開 `Extensions/ilabihodffolmhgkiecdmgghndacjbca` 和該版本的資料夾，就能找到安裝的檔案。
+
+Chrome 線上應用程式商店會重新打包所有擴充功能，所以安裝的檔案不會和 ZIP 完全相同。正常的差異是多了 `_metadata` 資料夾，以及 `manifest.json` 的排版可能不同，並多出 `update_url`。`manifest.json` 裡的權限和其他所有檔案都應該相同。如果不同，請[回報](SECURITY.md)（英文）。
+
 ## 已知限制
 
 - **結尾沒有 `/` 的資料夾路徑**會被當成檔案開啟，因為單看路徑分不出是哪一種。在結尾加上 `/` 就會開啟資料夾。
