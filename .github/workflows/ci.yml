@@ -25,14 +25,17 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check that the tag matches the version
+      # The manifest in the repository has a placeholder version. Only this step
+      # sets the real one, so the version always matches the tag.
+      - name: Write the version from the tag into the manifest
         if: github.ref_type == 'tag'
         run: |
-          version=$(jq -r .version extension/manifest.json)
-          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
-            echo "::error::The tag is $GITHUB_REF_NAME, but the version in extension/manifest.json is $version."
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but it must look like v1.2.3."
             exit 1
           fi
+          jq --arg version "${GITHUB_REF_NAME#v}" '.version = $version | del(.version_name)' extension/manifest.json > manifest.json
+          mv manifest.json extension/manifest.json
 
       # The same command is in DEVELOPMENT.md.
       - name: Build the ZIP
@@ -81,10 +84,16 @@ jobs:
           Compress-Archive -Path extension\*, LICENSE, NOTICE -DestinationPath s3-uri-jump.zip -Force
           Expand-Archive -Path s3-uri-jump.zip -DestinationPath build-powershell
 
-      - name: Check that both ZIPs have the same content
+      # On a tag, only the first ZIP has the real version.
+      - name: Check that both ZIPs have the same content, apart from the version
         if: runner.os == 'Windows'
         shell: bash
-        run: diff -r --strip-trailing-cr build build-powershell
+        run: |
+          diff -r --strip-trailing-cr --exclude=manifest.json build build-powershell
+          for dir in build build-powershell; do
+            jq --sort-keys 'del(.version, .version_name)' "$dir/manifest.json" > "$dir.json"
+          done
+          diff build.json build-powershell.json
 
       - uses: actions/setup-node@v7.2.0
         with:

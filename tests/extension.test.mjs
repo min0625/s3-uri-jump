@@ -18,6 +18,10 @@ const readJson = async (file) => JSON.parse(await readFile(path.join(DIR, file),
 const manifest = await readJson("manifest.json");
 const rules = await readJson("rules.json");
 
+// GitHub Actions sets these. On a tag, the ZIP has the version from the tag.
+const { GITHUB_REF_TYPE, GITHUB_REF_NAME } = process.env;
+const releaseVersion = GITHUB_REF_TYPE === "tag" ? GITHUB_REF_NAME.replace(/^v/, "") : undefined;
+
 test("contains only the manifest, rules, icons and popup", async () => {
   const entries = await readdir(DIR, { recursive: true, withFileTypes: true });
   const files = entries
@@ -46,7 +50,7 @@ test("the icons are PNG files", async () => {
 });
 
 test("the manifest declares nothing that can run code", () => {
-  assert.deepEqual(Object.keys(manifest).sort(), [
+  assert.deepEqual(Object.keys(manifest).filter((key) => key !== "version_name").sort(), [
     "action",
     "content_security_policy",
     "declarative_net_request",
@@ -64,6 +68,16 @@ test("the manifest declares nothing that can run code", () => {
   assert.deepEqual(manifest.content_security_policy, {
     extension_pages: "default-src 'none'; style-src 'self'; img-src 'self'",
   });
+});
+
+test("only a release has a real version", () => {
+  const { version, version_name } = manifest;
+  assert.deepEqual(
+    { version, version_name },
+    releaseVersion
+      ? { version: releaseVersion, version_name: undefined }
+      : { version: "0.0.0.1", version_name: "dev" },
+  );
 });
 
 test("the popup is static and links only to the README", async () => {

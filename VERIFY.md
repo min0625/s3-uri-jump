@@ -13,6 +13,8 @@ These steps are optional. Chrome already checks the signature of every extension
 
 3. Check that GitHub Actions built the ZIP from that version of the code in this repository. Version 1.0.0 was released before this record was added, so skip this step for it.
 
+   The code has the placeholder version `0.0.0.1` (`dev`) in `manifest.json`. For a release, GitHub Actions replaces it with the version from the tag and changes nothing else.
+
    ```sh
    gh attestation verify s3-uri-jump.zip --repo min0625/s3-uri-jump --signer-workflow min0625/s3-uri-jump/.github/workflows/ci.yml --source-ref refs/tags/vX.Y.Z
    ```

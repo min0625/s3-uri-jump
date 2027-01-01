@@ -13,6 +13,8 @@
 
 3. 確認這份 ZIP 是 GitHub Actions 用本專案該版本的原始碼打包的。1.0.0 版發布時還沒有這項紀錄，請略過這一步。
 
+   原始碼的 `manifest.json` 裡是佔位版本 `0.0.0.1`（`dev`）。發布時，GitHub Actions 會換成 tag 的版本號，其他內容都不變。
+
    ```sh
    gh attestation verify s3-uri-jump.zip --repo min0625/s3-uri-jump --signer-workflow min0625/s3-uri-jump/.github/workflows/ci.yml --source-ref refs/tags/vX.Y.Z
    ```

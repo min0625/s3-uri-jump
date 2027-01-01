@@ -18,6 +18,7 @@ Conventions and decisions for anyone changing this repository, including AI codi
 - **Only a trailing `/` means a folder.** Every other path opens as an object. Do not guess from file extensions: `_SUCCESS` is a file and `v1.2` can be a folder.
 - **No region in console URLs.** An S3 URI does not contain one. For a bucket in another Region, the console shows a brief error and then switches by itself. Looking up the Region first would need JavaScript and access to S3 hosts.
 - **The product name is "URI Jump for Amazon S3".** The [AWS trademark guidelines](https://aws.amazon.com/trademark-guidelines/) do not allow AWS trademarks in a product name, and give "YourApp for Amazon S3" as the format for referring to AWS. Do not shorten the name to "S3 URI Jump". Never use AWS logos or make "Amazon S3" larger than "URI Jump", and keep the "not affiliated" notice.
+- **The git tag sets the version.** `version` and `version_name` in `extension/manifest.json` are placeholders, so do not raise them for a release. The `Package` job writes the real version into the ZIP. Chrome accepts only numbers in `version`, and not all zeros.
 - **The repository and the ZIP are still called `s3-uri-jump`.** They are identifiers, not the product name.
 
 ## Security

@@ -34,8 +34,10 @@ gh actions-lock
 
 ## Publish to the Chrome Web Store
 
-1. Raise `version` in `extension/manifest.json` and merge it into `main`. Every upload needs a higher number than the last one.
-2. Tag that commit with `v` and the same number, then push the tag. Tags in this repository cannot be moved or deleted, so check the number first.
+The git tag sets the version. `extension/manifest.json` always has the placeholder version `0.0.0.1`, which Chrome shows as `dev`, so do not change it.
+
+1. Check that the latest GitHub Actions run on `main` passed.
+2. Tag the latest commit on `main` with the new version, such as `v1.1.0`, then push the tag. Every upload to the store needs a higher number than the last one. Tags in this repository cannot be moved or deleted, so check the number first.
 
    ```sh
    git switch main
@@ -44,14 +46,14 @@ gh actions-lock
    git push origin v1.1.0
    ```
 
-   GitHub Actions runs the tests, signs a record of where the ZIP was built, and creates a GitHub release with `s3-uri-jump.zip`. Do not create the release on the GitHub website, or this step fails.
-3. Download the ZIP from the release and upload it in the Developer Dashboard without changing it. This keeps the store version the same as the tag. The listing text and images are in [`store/`](store).
+   GitHub Actions writes the version into the ZIP, runs the tests, signs a record of where the ZIP was built, and creates a GitHub release with `s3-uri-jump.zip`. Do not create the release on the GitHub website, or this step fails.
+3. Download the ZIP from the release and upload it in the Developer Dashboard without changing it. The listing text and images are in [`store/`](store).
 
-If the store rejects a version, fix it and publish the next number.
+If the run fails because of a bug, or the store rejects the version, fix it and publish the next number.
 
 ### Build the ZIP by hand
 
-You only need this to try the ZIP before a release. Run it from the repository root. `manifest.json` must be at the root of the ZIP.
+You only need this to try the ZIP before a release. It has the placeholder version, so do not upload it to the store. Run it from the repository root. `manifest.json` must be at the root of the ZIP.
 
 ```powershell
 # Windows PowerShell
