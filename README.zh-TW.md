@@ -68,7 +68,13 @@ Chrome 不會顯示擴充功能是從哪份原始碼打包的，但你可以自�
 
 4. 解壓縮 ZIP，和 Chrome 安裝的檔案比對。開啟 `chrome://version`，前往「設定檔路徑」所列的資料夾，再依序打開 `Extensions/ilabihodffolmhgkiecdmgghndacjbca` 和該版本的資料夾，就能找到安裝的檔案。
 
-Chrome 線上應用程式商店會重新打包所有擴充功能，所以安裝的檔案不會和 ZIP 完全相同。正常的差異是多了 `_metadata` 資料夾，以及 `manifest.json` 的排版可能不同，並多出 `update_url`。`manifest.json` 裡的權限和其他所有檔案都應該相同。如果不同，請[回報](SECURITY.md)（英文）。
+Chrome 和 Chrome 線上應用程式商店會更動部分檔案，所以安裝的檔案不會和 ZIP 完全相同。正常的差異如下：
+
+- 多了 `_metadata` 資料夾。
+- `manifest.json` 的排版可能不同，並可能多出 `key`、`update_url` 和 `differential_fingerprint`。
+- `icons` 裡的檔案內容不同。Chrome 安裝時會重新編碼圖示，但圖片看起來一樣。
+
+`manifest.json` 裡的權限和其他所有檔案都應該相同。如果不同，請[回報](SECURITY.md)（英文）。
 
 ## 已知限制
 

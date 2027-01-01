@@ -68,7 +68,13 @@ Chrome does not show which source code an extension was built from, but you can 
 
 4. Unpack the ZIP and compare it with the files that Chrome installed. To find them, open `chrome://version`, go to the folder next to **Profile Path**, then open `Extensions/ilabihodffolmhgkiecdmgghndacjbca` and the folder for that version.
 
-The Chrome Web Store repackages every extension, so the installed files are not an exact copy of the ZIP. Expect an extra `_metadata` folder, and a `manifest.json` that may be laid out differently and have an added `update_url`. The permissions in `manifest.json` and all other files should be the same. If they are not, please [report it](SECURITY.md).
+Chrome and the Chrome Web Store change some files, so the installed files are not an exact copy of the ZIP. Expect these differences:
+
+- An extra `_metadata` folder.
+- A `manifest.json` that may be laid out differently and may have an added `key`, `update_url` and `differential_fingerprint`.
+- Different bytes in the files in `icons`. Chrome re-encodes the icons when it installs the extension, but the images look the same.
+
+The permissions in `manifest.json` and all other files should be the same. If they are not, please [report it](SECURITY.md).
 
 ## Limitations
 
