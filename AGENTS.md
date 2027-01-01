@@ -7,7 +7,7 @@ Conventions and decisions for anyone changing this repository, including AI codi
 - Never commit directly to `main`. Open a pull request.
 - Write documentation, commit messages and pull requests in English.
 - Keep the READMEs for users only. Put development and publishing steps in `DEVELOPMENT.md`.
-- Update `README.md` and `README.zh-TW.md` together. The Chinese version uses Traditional Chinese as written in Taiwan.
+- Update `README.md` and `README.zh-TW.md` together, and `VERIFY.md` and `VERIFY.zh-TW.md` together. The Chinese versions use Traditional Chinese as written in Taiwan.
 
 ## Design decisions
 
@@ -24,7 +24,7 @@ Conventions and decisions for anyone changing this repository, including AI codi
 
 - `tests/extension.test.mjs` guards the promises made to users: no code, no extra permissions, and redirects to the S3 console only. If it fails, check the README, privacy policy and store listing before changing the expected values.
 - The `Package` job in `.github/workflows/ci.yml` builds the published ZIP. Do not install npm packages in that job.
-- The `Release` job runs only for version tags and is the only job with write access. Do not check out or run repository code in it, and keep its check of the ZIP's digest before the step that attests the build provenance. The steps in the READMEs depend on this workflow's file name and on `v*` tags.
+- The `Release` job runs only for version tags and is the only job with write access. Do not check out or run repository code in it, and keep its check of the ZIP's digest before the step that attests the build provenance. The steps in `VERIFY.md` depend on this workflow's file name and on `v*` tags.
 - `.github/workflows/actions.lock` locks every GitHub Action to a commit. Do not edit it by hand. After changing a `uses:` line, run `gh actions-lock` and commit the result. Dependabot updates it together with the workflow.
 
 ## Changing `extension/rules.json`
