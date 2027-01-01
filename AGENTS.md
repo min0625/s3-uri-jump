@@ -19,7 +19,8 @@ Conventions and decisions for anyone changing this repository, including AI codi
 - **No region in console URLs.** An S3 URI does not contain one. For a bucket in another Region, the console shows a brief error and then switches by itself. Looking up the Region first would need JavaScript and access to S3 hosts.
 - **The product name is "URI Jump for Amazon S3".** The [AWS trademark guidelines](https://aws.amazon.com/trademark-guidelines/) do not allow AWS trademarks in a product name, and give "YourApp for Amazon S3" as the format for referring to AWS. Do not shorten the name to "S3 URI Jump". Never use AWS logos or make "Amazon S3" larger than "URI Jump", and keep the "not affiliated" notice.
 - **The git tag sets the version.** `version` and `version_name` in `extension/manifest.json` are placeholders, so do not raise them for a release. The `Package` job writes the real version into the ZIP. Chrome accepts only numbers in `version`, and not all zeros.
-- **The repository and the ZIP are still called `s3-uri-jump`.** They are identifiers, not the product name.
+- **A build label tells builds apart.** It is the tag for a release and `dev-` plus the commit for any other build. It is in the name of the ZIP and in the version that Chrome shows, so keep the two the same. See [DEVELOPMENT.md](DEVELOPMENT.md#tell-builds-apart).
+- **The repository and the ZIPs are still called `s3-uri-jump`.** They are identifiers, not the product name.
 
 ## Security
 

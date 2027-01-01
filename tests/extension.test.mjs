@@ -5,6 +5,8 @@
 // documents are still true first.
 //
 // EXTENSION_DIR sets the folder to test. The default is "extension".
+// BUILD_LABEL is the label in the name of the ZIP, such as "v1.1.0" or
+// "dev-a1b2c3d". The default is "dev", as in the source.
 
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
@@ -12,15 +14,12 @@ import path from "node:path";
 import { test } from "node:test";
 
 const DIR = process.env.EXTENSION_DIR ?? "extension";
+const LABEL = process.env.BUILD_LABEL ?? "dev";
 const SITES = ["duckduckgo.com", "www.bing.com", "www.google.com"];
 
 const readJson = async (file) => JSON.parse(await readFile(path.join(DIR, file), "utf8"));
 const manifest = await readJson("manifest.json");
 const rules = await readJson("rules.json");
-
-// GitHub Actions sets these. On a tag, the ZIP has the version from the tag.
-const { GITHUB_REF_TYPE, GITHUB_REF_NAME } = process.env;
-const releaseVersion = GITHUB_REF_TYPE === "tag" ? GITHUB_REF_NAME.replace(/^v/, "") : undefined;
 
 test("contains only the manifest, rules, icons and popup", async () => {
   const entries = await readdir(DIR, { recursive: true, withFileTypes: true });
@@ -74,9 +73,9 @@ test("only a release has a real version", () => {
   const { version, version_name } = manifest;
   assert.deepEqual(
     { version, version_name },
-    releaseVersion
-      ? { version: releaseVersion, version_name: undefined }
-      : { version: "0.0.0.1", version_name: "dev" },
+    LABEL.startsWith("v")
+      ? { version: LABEL.slice(1), version_name: undefined }
+      : { version: "0.0.0.1", version_name: LABEL },
   );
 });
 

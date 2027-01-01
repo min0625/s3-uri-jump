@@ -23,6 +23,18 @@ npm test
 
 For every pull request, GitHub Actions builds the ZIP, attaches it to the run, and tests it on Linux and Windows.
 
+## Tell builds apart
+
+The name of the ZIP and the version in `chrome://extensions` show where a build came from. Only a ZIP without `dev` in its name can go to the Chrome Web Store.
+
+| Build | ZIP | Version in Chrome |
+| --- | --- | --- |
+| Tag `v1.1.0` | `s3-uri-jump-v1.1.0.zip` | `1.1.0` |
+| Pull request or `main`, at commit `a1b2c3d` | `s3-uri-jump-dev-a1b2c3d.zip` | `dev-a1b2c3d` |
+| By hand, or loaded from source | `s3-uri-jump-dev.zip` | `dev` |
+
+A pull request build also includes the latest changes on `main`, because GitHub merges them before the run.
+
 ## Change the GitHub Actions workflow
 
 After adding or changing a `uses:` line, update the lock file and commit it. Otherwise the workflow does not start.
@@ -46,7 +58,7 @@ The git tag sets the version. `extension/manifest.json` always has the placehold
    git push origin v1.1.0
    ```
 
-   GitHub Actions writes the version into the ZIP, runs the tests, signs a record of where the ZIP was built, and creates a GitHub release with `s3-uri-jump.zip`. Do not create the release on the GitHub website, or this step fails.
+   GitHub Actions writes the version into the ZIP, runs the tests, signs a record of where the ZIP was built, and creates a GitHub release with the ZIP. Do not create the release on the GitHub website, or this step fails.
 3. Download the ZIP from the release and upload it in the Developer Dashboard without changing it. The listing text and images are in [`store/`](store).
 
 If the run fails because of a bug, or the store rejects the version, fix it and publish the next number.
@@ -57,10 +69,10 @@ You only need this to try the ZIP before a release. It has the placeholder versi
 
 ```powershell
 # Windows PowerShell
-Compress-Archive -Path extension\*, LICENSE, NOTICE -DestinationPath s3-uri-jump.zip -Force
+Compress-Archive -Path extension\*, LICENSE, NOTICE -DestinationPath s3-uri-jump-dev.zip -Force
 ```
 
 ```sh
 # macOS or Linux
-(cd extension && zip -r ../s3-uri-jump.zip .) && zip s3-uri-jump.zip LICENSE NOTICE
+(cd extension && zip -r ../s3-uri-jump-dev.zip .) && zip s3-uri-jump-dev.zip LICENSE NOTICE
 ```
