@@ -11,4 +11,3 @@ Thumbs.db
 # Test tools
 node_modules/
 build/
-build-powershell/
