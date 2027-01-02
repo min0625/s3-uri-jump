@@ -1,0 +1,2 @@
+# Use LF on every system, so that a ZIP built on Windows has the same content.
+* text=auto eol=lf
