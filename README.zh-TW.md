@@ -79,7 +79,7 @@ gh attestation verify s3-uri-jump-v1.1.0.zip --repo min0625/s3-uri-jump
 
 ## 開發
 
-測試和打包步驟請見 [DEVELOPMENT.md](DEVELOPMENT.md)（英文）。
+測試和發布步驟請見 [DEVELOPMENT.md](DEVELOPMENT.md)（英文）。
 
 ## 授權
 

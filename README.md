@@ -79,7 +79,7 @@ gh attestation verify s3-uri-jump-v1.1.0.zip --repo min0625/s3-uri-jump
 
 ## Development
 
-Testing and packaging steps are in [DEVELOPMENT.md](DEVELOPMENT.md).
+Testing and publishing steps are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## License
 

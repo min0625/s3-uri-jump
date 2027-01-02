@@ -57,7 +57,6 @@ jobs:
           # In a pull request, github.sha is a temporary merge commit.
           COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
 
-      # The same command is in DEVELOPMENT.md, with another file name.
       - name: Build the ZIP
         run: (cd extension && zip -r "../$ZIP_FILE" .) && zip "$ZIP_FILE" LICENSE NOTICE
         env:
@@ -98,25 +97,6 @@ jobs:
       - name: Check that the ZIP has LICENSE and NOTICE at its root
         shell: bash
         run: test -f build/LICENSE && test -f build/NOTICE
-
-      # The same command is in DEVELOPMENT.md.
-      - name: Build the ZIP with Windows PowerShell
-        if: runner.os == 'Windows'
-        shell: powershell
-        run: |
-          Compress-Archive -Path extension\*, LICENSE, NOTICE -DestinationPath s3-uri-jump-dev.zip -Force
-          Expand-Archive -Path s3-uri-jump-dev.zip -DestinationPath build-powershell
-
-      # Only the first ZIP has a label.
-      - name: Check that both ZIPs have the same content, apart from the version
-        if: runner.os == 'Windows'
-        shell: bash
-        run: |
-          diff -r --exclude=manifest.json build build-powershell
-          for dir in build build-powershell; do
-            jq --sort-keys 'del(.version, .version_name)' "$dir/manifest.json" > "$dir.json"
-          done
-          diff build.json build-powershell.json
 
       - uses: actions/setup-node@v7.2.0
         with:
