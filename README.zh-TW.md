@@ -49,6 +49,14 @@ Chrome 不認得 `s3://`，所以會把它當成搜尋字串。這個擴充功�
 
 詳見[隱私權政策](PRIVACY.md)（英文）。
 
+## 驗證擴充功能
+
+一般使用者不需要做這一步。1.0.0 之後的每個 [release](https://github.com/min0625/s3-uri-jump/releases)，ZIP 都由 GitHub Actions 公開建置，並簽署來源紀錄。如果想確認某份 ZIP 是由本專案建置的，可以使用 [GitHub CLI](https://cli.github.com/)：
+
+```sh
+gh attestation verify s3-uri-jump-v1.1.0.zip --repo min0625/s3-uri-jump
+```
+
 ## 已知限制
 
 - **結尾沒有 `/` 的資料夾路徑**會被當成檔案開啟，因為單看路徑分不出是哪一種。在結尾加上 `/` 就會開啟資料夾。

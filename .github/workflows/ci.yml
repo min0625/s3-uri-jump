@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ["v*"]
 
 permissions:
   contents: read
@@ -11,24 +12,56 @@ permissions:
 jobs:
   # Builds the ZIP that goes to the Chrome Web Store. Keep npm packages out of
   # this job, so that a bad dependency cannot change what gets built here. The
-  # test jobs run npm packages and could still replace the uploaded ZIP, so
-  # DEVELOPMENT.md says to compare its SHA-256 with this job's log.
+  # test jobs run npm packages and could still replace the uploaded ZIP, so the
+  # release job compares it with the digest from this job.
   package:
     name: Package
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      digest: ${{ steps.upload.outputs.artifact-digest }}
+      label: ${{ steps.label.outputs.label }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      # The same command is in DEVELOPMENT.md.
+      # The label is in the name of the ZIP and in the version that Chrome shows:
+      # the tag for a release, or "dev-" and the commit for any other build. The
+      # manifest in the repository has a placeholder version. Only this step sets
+      # the real one, so the version always matches the tag.
+      - name: Label the build
+        id: label
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            if [[ ! "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+              echo "::error::The tag is $GITHUB_REF_NAME, but it must look like v1.2.3."
+              exit 1
+            fi
+            label=$GITHUB_REF_NAME
+            filter='.version = $label[1:] | del(.version_name)'
+          else
+            label=dev-${COMMIT::7}
+            filter='.version_name = $label'
+          fi
+          jq --arg label "$label" "$filter" extension/manifest.json > manifest.json
+          mv manifest.json extension/manifest.json
+          echo "label=$label" >> "$GITHUB_OUTPUT"
+        env:
+          # In a pull request, github.sha is a temporary merge commit.
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      # The same command is in DEVELOPMENT.md, with another file name.
       - name: Build the ZIP
-        run: (cd extension && zip -r ../s3-uri-jump.zip .) && zip s3-uri-jump.zip LICENSE NOTICE
+        run: (cd extension && zip -r "../$ZIP_FILE" .) && zip "$ZIP_FILE" LICENSE NOTICE
+        env:
+          # Not ZIP, because the zip command reads options from that variable.
+          ZIP_FILE: s3-uri-jump-${{ steps.label.outputs.label }}.zip
 
       - uses: actions/upload-artifact@v7.0.2
+        id: upload
         with:
-          path: s3-uri-jump.zip
+          path: s3-uri-jump-${{ steps.label.outputs.label }}.zip
           archive: false
           if-no-files-found: error
 
@@ -48,13 +81,13 @@ jobs:
 
       - uses: actions/download-artifact@v8.0.2
         with:
-          name: s3-uri-jump.zip
+          name: s3-uri-jump-${{ needs.package.outputs.label }}.zip
           path: package
           skip-decompress: true
 
       - name: Unpack the ZIP
         shell: pwsh
-        run: Expand-Archive -Path package/s3-uri-jump.zip -DestinationPath build
+        run: Expand-Archive -Path package/*.zip -DestinationPath build
 
       - name: Check that the ZIP has LICENSE and NOTICE at its root
         shell: bash
@@ -65,13 +98,19 @@ jobs:
         if: runner.os == 'Windows'
         shell: powershell
         run: |
-          Compress-Archive -Path extension\*, LICENSE, NOTICE -DestinationPath s3-uri-jump.zip -Force
-          Expand-Archive -Path s3-uri-jump.zip -DestinationPath build-powershell
+          Compress-Archive -Path extension\*, LICENSE, NOTICE -DestinationPath s3-uri-jump-dev.zip -Force
+          Expand-Archive -Path s3-uri-jump-dev.zip -DestinationPath build-powershell
 
-      - name: Check that both ZIPs have the same content
+      # Only the first ZIP has a label.
+      - name: Check that both ZIPs have the same content, apart from the version
         if: runner.os == 'Windows'
         shell: bash
-        run: diff -r --strip-trailing-cr build build-powershell
+        run: |
+          diff -r --strip-trailing-cr --exclude=manifest.json build build-powershell
+          for dir in build build-powershell; do
+            jq --sort-keys 'del(.version, .version_name)' "$dir/manifest.json" > "$dir.json"
+          done
+          diff build.json build-powershell.json
 
       - uses: actions/setup-node@v7.2.0
         with:
@@ -85,3 +124,50 @@ jobs:
       - run: npm test
         env:
           EXTENSION_DIR: build
+          BUILD_LABEL: ${{ needs.package.outputs.label }}
+
+  # Runs only for version tags. This is the only job that can write to the
+  # repository, so it does not check out or run any code from it.
+  release:
+    name: Release
+    if: github.ref_type == 'tag'
+    needs: [package, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      # Both are for the build provenance.
+      id-token: write
+      attestations: write
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      ZIP_FILE: s3-uri-jump-${{ github.ref_name }}.zip
+    steps:
+      - name: Check that the tag is on main
+        run: |
+          status=$(gh api "repos/$GH_REPO/compare/main...$GITHUB_REF_NAME" --jq .status)
+          if [ "$status" != identical ] && [ "$status" != behind ]; then
+            echo "::error::$GITHUB_REF_NAME is not on main."
+            exit 1
+          fi
+
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: ${{ env.ZIP_FILE }}
+          skip-decompress: true
+
+      - name: Check that the ZIP is the one from the Package job
+        run: echo "$DIGEST  $ZIP_FILE" | sha256sum --check --strict
+        env:
+          DIGEST: ${{ needs.package.outputs.digest }}
+
+      # A signed record of the commit and workflow run that the ZIP came from.
+      # README.md explains how to check it.
+      - name: Attest the build provenance
+        uses: actions/attest@v4.2.2
+        with:
+          subject-path: ${{ env.ZIP_FILE }}
+
+      - name: Create the release
+        run: gh release create "$GITHUB_REF_NAME" "$ZIP_FILE" --verify-tag --generate-notes

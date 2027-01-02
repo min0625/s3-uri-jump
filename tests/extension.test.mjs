@@ -5,6 +5,8 @@
 // documents are still true first.
 //
 // EXTENSION_DIR sets the folder to test. The default is "extension".
+// BUILD_LABEL is the label in the name of the ZIP, such as "v1.1.0" or
+// "dev-a1b2c3d". The default is "dev", as in the source.
 
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
@@ -12,6 +14,7 @@ import path from "node:path";
 import { test } from "node:test";
 
 const DIR = process.env.EXTENSION_DIR ?? "extension";
+const LABEL = process.env.BUILD_LABEL ?? "dev";
 const SITES = ["duckduckgo.com", "www.bing.com", "www.google.com"];
 
 const readJson = async (file) => JSON.parse(await readFile(path.join(DIR, file), "utf8"));
@@ -46,7 +49,7 @@ test("the icons are PNG files", async () => {
 });
 
 test("the manifest declares nothing that can run code", () => {
-  assert.deepEqual(Object.keys(manifest).sort(), [
+  assert.deepEqual(Object.keys(manifest).filter((key) => key !== "version_name").sort(), [
     "action",
     "content_security_policy",
     "declarative_net_request",
@@ -64,6 +67,16 @@ test("the manifest declares nothing that can run code", () => {
   assert.deepEqual(manifest.content_security_policy, {
     extension_pages: "default-src 'none'; style-src 'self'; img-src 'self'",
   });
+});
+
+test("only a release has a real version", () => {
+  const { version, version_name } = manifest;
+  assert.deepEqual(
+    { version, version_name },
+    LABEL.startsWith("v")
+      ? { version: LABEL.slice(1), version_name: undefined }
+      : { version: "0.0.0.1", version_name: LABEL },
+  );
 });
 
 test("the popup is static and links only to the README", async () => {

@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "URI Jump for Amazon S3",
-  "version": "1.0.0",
+  "version": "0.0.0.1",
+  "version_name": "dev",
   "description": "Open s3:// URIs in the AWS console. Paste one into the address bar to jump to that Amazon S3 bucket, folder or object.",
   "minimum_chrome_version": "118",
   "icons": {
