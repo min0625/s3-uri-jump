@@ -3,6 +3,7 @@
 // All network access is blocked, so nothing is sent to a search engine or AWS.
 //
 // EXTENSION_DIR sets the folder to test. The default is "extension".
+// CHROME_PATH sets the browser to test with. The default is the one from Playwright.
 
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
@@ -76,7 +77,9 @@ before(async () => {
 
   context = await chromium.launchPersistentContext(path.join(tempDir, "profile"), {
     channel: "chromium",
+    executablePath: process.env.CHROME_PATH,
     args: [
+      "--headless=new", // Chrome 118 cannot load extensions with plain "--headless".
       `--disable-extensions-except=${extension}`,
       `--load-extension=${extension}`,
       "--host-resolver-rules=MAP * ~NOTFOUND",
@@ -193,6 +196,21 @@ test("ignores an S3 URI outside the search text", async () => {
   const search = `${GOOGLE}cats&oq=${encode("s3://my-bucket/a.csv")}`;
   assert.equal(await open(search), search);
 });
+
+// Other pages on these sites use "q" too, and the part after "#" is not a search.
+for (const start of [
+  "https://www.bing.com/images/search?q=",
+  "https://www.bing.com/news/search?go=Search&q=",
+  "https://www.bing.com/maps/search?style=r&q=",
+  "https://www.google.com/maps?q=",
+  "https://www.google.com/search?q=cats#&q=",
+  "https://www.google.com/#a?q=",
+]) {
+  test(`ignores an S3 URI in ${start}`, async () => {
+    const opened = await open(start + encode("s3://my-bucket/a.csv"));
+    assert.equal(new URL(opened).origin, new URL(start).origin);
+  });
+}
 
 for (const file of ["README.md", "README.zh-TW.md"]) {
   test(`every example in the ${file} table is tested`, async () => {

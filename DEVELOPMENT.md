@@ -21,6 +21,12 @@ npx playwright install chromium
 npm test
 ```
 
+To test with another browser, set `CHROME_PATH`. Use Chromium or [Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/), because Google Chrome does not load extensions from the command line. For example, test the oldest supported version, Chrome 118, after changing the rules, the manifest or the popup:
+
+```sh
+CHROME_PATH=/path/to/chrome-118/chrome npm test
+```
+
 For every pull request, GitHub Actions builds the ZIP, attaches it to the run, and tests it on Linux and Windows. To try the ZIP, download it from the run.
 
 ## Tell builds apart

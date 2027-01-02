@@ -83,7 +83,22 @@ test("the popup is static and links only to the README", async () => {
   const html = await readFile(path.join(DIR, "popup.html"), "utf8");
   const css = await readFile(path.join(DIR, "popup.css"), "utf8");
 
-  assert.doesNotMatch(html, /<(script|form|input|iframe)\b|\son\w+\s*=/i);
+  // Allow only known elements and attributes. CSP blocks scripts, but not
+  // everything: <meta http-equiv="refresh"> could still open another site.
+  const elements = new Set();
+  const attributes = new Set();
+  for (const [tag] of html.matchAll(/<[^>]*>?/g)) {
+    assert.match(tag, /^<(!doctype html|\/?[a-z][a-z0-9]*( [a-z-]+="[^"]*")*)>$/);
+    elements.add(tag.match(/[a-z0-9]+/)[0]);
+    for (const [, name] of tag.matchAll(/ ([a-z-]+)="/g)) attributes.add(name);
+  }
+  const unknown = (found, known) => [...found].filter((name) => !known.split(" ").includes(name));
+  assert.deepEqual(
+    unknown(elements, "doctype html head meta title link body header img h1 p code kbd table thead tbody tr th td footer a"),
+    [],
+  );
+  assert.deepEqual(unknown(attributes, "lang charset rel href src alt width height scope class target"), []);
+
   assert.doesNotMatch(css, /@import|url\(/i);
   assert.deepEqual([...html.matchAll(/\b(?:href|src)="([^"]*)"/g)].map((match) => match[1]), [
     "popup.css",
