@@ -35,7 +35,7 @@ The name of the ZIP and the version in `chrome://extensions` show where a build 
 
 | Build | ZIP | Version in Chrome |
 | --- | --- | --- |
-| Tag `v1.1.0` | `s3-uri-jump-v1.1.0.zip` | `1.1.0` |
+| Tag `vX.Y.Z` | `s3-uri-jump-vX.Y.Z.zip` | `X.Y.Z` |
 | Pull request or `main`, at commit `a1b2c3d` | `s3-uri-jump-dev-a1b2c3d.zip` | `dev-a1b2c3d` |
 | Loaded from source | None | `dev` |
 
@@ -55,13 +55,13 @@ gh actions-lock
 The git tag sets the version. `extension/manifest.json` always has the placeholder version `0.0.0.1`, which Chrome shows as `dev`, so do not change it.
 
 1. Check that the latest GitHub Actions run on `main` passed.
-2. Tag the latest commit on `main` with the new version, such as `v1.1.0`, then push the tag. Every upload to the store needs a higher number than the last one. Tags in this repository cannot be moved or deleted, so check the number first.
+2. Tag the latest commit on `main` with the new version, then push the tag. In the commands below, replace `X.Y.Z` with the version number. Every upload to the store needs a higher number than the last one. Tags in this repository cannot be moved or deleted, so check the number first.
 
    ```sh
    git switch main
    git pull
-   git tag v1.1.0
-   git push origin v1.1.0
+   git tag vX.Y.Z
+   git push origin vX.Y.Z
    ```
 
    GitHub Actions writes the version into the ZIP, runs the tests, signs a record of where the ZIP was built, and creates a GitHub release with the ZIP. Do not create the release on the GitHub website, or this step fails.

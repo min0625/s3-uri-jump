@@ -54,7 +54,7 @@ Chrome 不認得 `s3://`，所以會把它當成搜尋字串。這個擴充功�
 一般使用者不需要做這一步。1.0.0 之後的每個 [release](https://github.com/min0625/s3-uri-jump/releases)，ZIP 都由 GitHub Actions 公開建置，並簽署來源紀錄。如果想確認某份 ZIP 是由本專案建置的，可以使用 [GitHub CLI](https://cli.github.com/)：
 
 ```sh
-gh attestation verify s3-uri-jump-v1.1.0.zip --repo min0625/s3-uri-jump
+gh attestation verify s3-uri-jump-v1.0.1.zip --repo min0625/s3-uri-jump
 ```
 
 ## 已知限制
