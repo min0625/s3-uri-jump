@@ -163,7 +163,7 @@ jobs:
           DIGEST: ${{ needs.package.outputs.digest }}
 
       # A signed record of the commit and workflow run that the ZIP came from.
-      # VERIFY.md explains how to check it.
+      # README.md explains how to check it.
       - name: Attest the build provenance
         uses: actions/attest@v4.2.2
         with:

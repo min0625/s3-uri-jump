@@ -51,7 +51,11 @@ See the [privacy policy](PRIVACY.md) for details.
 
 ## Verify the extension
 
-You do not need to do anything: Chrome checks the signature of every extension from the Chrome Web Store by itself. If you want to check that the installed extension matches the code in this repository, for example for a security review, follow [VERIFY.md](VERIFY.md).
+You do not need to do this to use the extension. GitHub Actions builds the ZIP for every [release](https://github.com/min0625/s3-uri-jump/releases) after 1.0.0 in public and signs a record of where it came from. To check that a ZIP was built from this repository, use the [GitHub CLI](https://cli.github.com/):
+
+```sh
+gh attestation verify s3-uri-jump-v1.1.0.zip --repo min0625/s3-uri-jump
+```
 
 ## Limitations
 
