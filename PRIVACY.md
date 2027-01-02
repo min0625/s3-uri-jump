@@ -8,7 +8,7 @@ URI Jump for Amazon S3 does not collect, store, sell or share any data.
 
 The extension is a fixed set of redirect rules that Chrome applies on your device, plus a help pop-up that opens when you click the toolbar icon. It contains no JavaScript, makes no network requests of its own, and has no server, analytics or tracking.
 
-When you enter an `s3://`, `s3a://` or `s3n://` URI in the address bar and your search engine is Google, Bing or DuckDuckGo, Chrome redirects that search to the Amazon S3 console. The same happens for most web searches that you start on those sites.
+When you enter an `s3://`, `s3a://` or `s3n://` URI in the address bar and your search engine is Google, Bing or DuckDuckGo, Chrome redirects that search to the Amazon S3 console. The same happens for most web searches that you start on those sites, and for some other searches there, such as image and news searches on Google and DuckDuckGo.
 
 The help pop-up shows fixed text and has nowhere to enter anything. Its only link opens this project's page on GitHub, and only when you click it.
 
