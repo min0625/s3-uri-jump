@@ -65,6 +65,8 @@ gh attestation verify s3-uri-jump-v1.1.0.zip --repo min0625/s3-uri-jump
 - **URIs in quotes and access point ARNs** (`"s3://..."`, `s3://arn:...`) are not redirected. They become a normal search, so your search engine receives them.
 - **Incognito windows** are not covered by default, because Chrome turns extensions off there. An S3 URI becomes a normal search, so your search engine receives it. To change this, open the extension's details in `chrome://extensions` and turn on **Allow in Incognito**.
 - **Other words after a path**, as in `s3://my-bucket/logs/ access denied`, are treated as part of the object name, because object names can contain spaces. Words right after a bucket name, as in `s3://my-bucket access denied`, make it a normal search, so your search engine receives it.
+- **Search boxes on web pages** do not always work, so use the address bar. On the DuckDuckGo home page, nothing happens when you press Enter, because the site blocks the redirect. Image, video, news and shopping searches on Bing stay normal searches, so Bing receives the URI.
+- **`s3://` links on web pages** are not redirected, because Chrome looks for another app to open them. Copy the link address and paste it into the address bar.
 - **AWS China and AWS GovCloud (US)** consoles are not supported.
 
 ## Troubleshooting
@@ -73,7 +75,9 @@ gh attestation verify s3-uri-jump-v1.1.0.zip --repo min0625/s3-uri-jump
 
 **Another app opens, or Chrome asks to open one.** Some file transfer apps, such as WinSCP and FileZilla Pro, can register themselves for `s3://` links. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>Option</kbd>+<kbd>F</kbd> on a Mac) before pasting to force a search, or change the default app for `S3` links in your system settings. If search suggestions are on in Chrome, forcing a search also sends the URI to your search engine as you paste it.
 
-**You land on a search results page.** Check that your default search engine is Google, Bing or DuckDuckGo, and that your URI is not one of the cases in [Limitations](#limitations). If both are fine, another extension that blocks or redirects searches may be taking priority. Turn it off and try again.
+**You land on a search results page.** Check that your default search engine is Google, Bing or DuckDuckGo, and that your URI is not one of the cases in [Limitations](#limitations). Then open the extension's details in `chrome://extensions` and check that **Automatically allow access on the following sites** is on. If all of these are fine, another extension that blocks or redirects searches may be taking priority. Turn it off and try again.
+
+**A page that you opened before opens instead.** When you type a URI, Chrome can complete it from your history. For example, `s3://my-bucket` can become `s3://my-bucket/data/report.csv`. Paste the URI instead, or check the address bar before you press <kbd>Enter</kbd>.
 
 **The console opens but shows an error.** The redirect worked. If the path is a folder, add `/` to the end and try again. Otherwise, check that you are signed in to the right AWS account, that you have permission to view the object, and that your organization does not require its VPN.
 

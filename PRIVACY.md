@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective date: December 31, 2026
+Effective date: January 2, 2027
 
 URI Jump for Amazon S3 does not collect, store, sell or share any data.
 
@@ -8,14 +8,14 @@ URI Jump for Amazon S3 does not collect, store, sell or share any data.
 
 The extension is a fixed set of redirect rules that Chrome applies on your device, plus a help pop-up that opens when you click the toolbar icon. It contains no JavaScript, makes no network requests of its own, and has no server, analytics or tracking.
 
-When you search for an `s3://`, `s3a://` or `s3n://` URI on Google, Bing or DuckDuckGo, Chrome redirects that search to the Amazon S3 console.
+When you enter an `s3://`, `s3a://` or `s3n://` URI in the address bar and your search engine is Google, Bing or DuckDuckGo, Chrome redirects that search to the Amazon S3 console. The same happens for most web searches that you start on those sites.
 
 The help pop-up shows fixed text and has nowhere to enter anything. Its only link opens this project's page on GitHub, and only when you click it.
 
 ## Where your S3 URIs go
 
 - **Redirected URIs** become part of an address on `console.aws.amazon.com`, so Amazon Web Services receives the bucket name and path. The [AWS Privacy Notice](https://aws.amazon.com/privacy/) applies there.
-- **URIs that are not redirected**, such as URIs in quotes, access point ARNs or a bucket name followed by other words, are ordinary searches. Your search engine receives them, as it would without the extension.
+- **URIs that are not redirected**, such as URIs in quotes, access point ARNs, a bucket name followed by other words, or any URI while the extension's site access is turned off, are ordinary searches. Your search engine receives them, as it would without the extension.
 - **Your browser's own features**, such as search suggestions and history, are controlled by your browser settings, not by this extension. For example, if search suggestions are on and you press Ctrl+K before pasting a URI, Chrome sends it to your search engine for suggestions, even though the search itself is redirected.
 
 ## Why it needs site access
